@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Center — ORBIT</title>
+<meta name="description" content="Launches by year, funding by sector, launch site map, and live satellite data.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/sections.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/data-center.css">
+<link rel="stylesheet" href="css/components/footer.css">
+<link rel="stylesheet" href="css/components/page-intro.css">
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand"><span class="live-dot" aria-hidden="true"></span><span class="logo">ORBIT<span class="dot">.</span></span></a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html" class="is-active">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <a href="subscribe.html" class="btn btn-ghost btn-sm" data-i18n="navbar.subscribe">Subscribe</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a><a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a><a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a><a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a><a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow" data-i18n="dataCenterPage.eyebrow">📊 Analytics</p>
+      <h1 data-i18n="dataCenterPage.title">Data Center</h1>
+      <p data-i18n="dataCenterPage.subtitle">Raw numbers behind the industry — launches, funding, infrastructure, and live tracking data.</p>
+    </div>
+  </div>
+
+  <div class="page-intro">
+    <div class="container">
+      <div class="intro-points">
+        <div class="intro-point">
+          <span class="num">1</span>
+          <div><h5 data-i18n="dcPage.intro1.title">Built to be checked, not trusted blindly</h5><p data-i18n="dcPage.intro1.body">The satellite registry table is sortable and searchable so you can verify a specific claim yourself, not just skim a chart.</p></div>
+        </div>
+        <div class="intro-point">
+          <span class="num">2</span>
+          <div><h5 data-i18n="dcPage.intro2.title">Export what you need</h5><p data-i18n="dcPage.intro2.body">Pull the registry as CSV for your own model or slide deck — no need to screenshot a table.</p></div>
+        </div>
+        <div class="intro-point">
+          <span class="num">3</span>
+          <div><h5 data-i18n="dcPage.intro3.title">API status, in the open</h5><p data-i18n="dcPage.intro3.body">If a data source is degraded, it's flagged below instead of silently showing stale numbers.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div class="chart-panel">
+          <h4 data-i18n="dcPage.launchesChart">Global Launches per Year</h4>
+          <canvas id="launches-chart" style="width:100%;height:220px"></canvas>
+        </div>
+        <div class="chart-panel">
+          <h4 data-i18n="dcPage.fundingChart">Funding by Sector</h4>
+          <canvas id="sector-pie" style="width:100%;height:220px"></canvas>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:#d4af37"></span><span data-i18n="categories.launch">Launch</span> 38%</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#00f5d4"></span><span data-i18n="startupPage.satellites">Satellites</span> 27%</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#f15bb5"></span><span data-i18n="dcPage.inSpaceMfgShort">In-Space Mfg</span> 18%</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#00bbf9"></span><span data-i18n="dcPage.groundSys">Ground Sys</span> 17%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="dcPage.infrastructure">Infrastructure</p><h2 class="section-title" data-i18n="dcPage.launchSites">Launch Sites</h2></div></div>
+      <div class="launch-map" data-reveal>
+        <div class="launch-pin" data-label="Cape Canaveral" style="top:38%;left:28%"></div>
+        <div class="launch-pin" data-label="Kourou" style="top:58%;left:32%"></div>
+        <div class="launch-pin" data-label="Baikonur" style="top:30%;left:62%"></div>
+        <div class="launch-pin" data-label="Vandenberg" style="top:36%;left:14%"></div>
+        <div class="launch-pin" data-label="Tanegashima" style="top:42%;left:82%"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="dcPage.systemHealth">System Health</p><h2 class="section-title" data-i18n="dcPage.apiStatus">API Status</h2></div></div>
+      <div class="api-status-grid" data-reveal>
+        <div class="api-status-item"><span>NASA Open API</span><span class="badge badge-active" data-i18n="dcPage.online">Online</span></div>
+        <div class="api-status-item"><span>N2YO Tracking</span><span class="badge badge-active" data-i18n="dcPage.online">Online</span></div>
+        <div class="api-status-item"><span>Space-Track</span><span class="badge badge-active" data-i18n="dcPage.online">Online</span></div>
+        <div class="api-status-item"><span>NOAA SWPC</span><span class="badge badge-upcoming" data-i18n="dcPage.degraded">Degraded</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="eyebrow" data-i18n="dcPage.liveData">Live Data</p><h2 class="section-title" data-i18n="dcPage.satRegistry">Satellite Registry</h2></div>
+        <div style="display:flex;gap:var(--space-3)">
+          <input type="search" id="sat-table-search" placeholder="Search satellites…" data-i18n="dcPage.searchSats" data-i18n-attr="placeholder" aria-label="Search satellites" style="padding:var(--space-2) var(--space-4);border-radius:var(--radius-full);border:1px solid var(--glass-border);background:var(--void-black);color:var(--text-primary);font-size:var(--fs-sm)">
+          <button class="btn btn-ghost btn-sm" onclick="alert('Export started — CSV will download shortly.')" data-i18n="dcPage.exportCsv">Export CSV</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto;border:1px solid var(--glass-border);border-radius:var(--radius-md)" data-reveal>
+        <table class="data-table" id="sat-table">
+          <thead>
+            <tr>
+              <th data-sort data-i18n="dcPage.colName">Name</th>
+              <th data-sort data-i18n="dcPage.colOperator">Operator</th>
+              <th data-sort data-i18n="dcPage.colAltitude">Altitude (km)</th>
+              <th data-sort data-i18n="dcPage.colInclination">Inclination (°)</th>
+              <th data-sort data-i18n="dcPage.colLaunched">Launched</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>ISS (ZARYA)</td><td>NASA/Roscosmos</td><td>408</td><td>51.6</td><td>1998</td></tr>
+            <tr><td>Starlink-4721</td><td>SpaceX</td><td>550</td><td>53.0</td><td>2024</td></tr>
+            <tr><td>Hubble Space Telescope</td><td>NASA/ESA</td><td>535</td><td>28.5</td><td>1990</td></tr>
+            <tr><td>James Webb (JWST)</td><td>NASA/ESA/CSA</td><td>1,500,000</td><td>—</td><td>2021</td></tr>
+            <tr><td>Tiangong</td><td>CNSA</td><td>389</td><td>41.5</td><td>2021</td></tr>
+            <tr><td>Sentinel-2B</td><td>ESA</td><td>786</td><td>98.6</td><td>2017</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="logo">ORBIT<span class="dot">.</span></span><p data-i18n="footer.tagline">An immersive space portal covering missions, observatory data, education, and the newspace industry.</p></div>
+      <div class="footer-col"><h5 data-i18n="footer.explore">Explore</h5><a href="missions.html" data-i18n="navbar.missions">Missions</a><a href="observatory.html" data-i18n="navbar.observatory">Observatory</a><a href="edtech.html" data-i18n="navbar.edtech">EdTech</a><a href="startup.html" data-i18n="navbar.startup">Startup</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.platform">Platform</h5><a href="dashboard.html" data-i18n="footer.dashboard">Dashboard</a><a href="data-center.html" data-i18n="navbar.dataCenter">Data Center</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.company">Company</h5><a href="about.html" data-i18n="footer.about">About</a><a href="contact.html" data-i18n="footer.contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p></div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+<script type="module">
+  import { initLaunchesChart, initSectorPie } from './js/data-center/charts.js';
+  import { initSatTable } from './js/data-center/sat-table.js';
+  document.addEventListener('DOMContentLoaded', () => {
+    initLaunchesChart();
+    initSectorPie();
+    initSatTable();
+  });
+</script>
+</body>
+</html>

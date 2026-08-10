@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Satellite Tracker — ORBIT</title>
+<meta name="description" content="Click any satellite to inspect it. Fullscreen real-time orbital tracking.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/live-tracker.css">
+<script type="importmap">
+{ "imports": { "three": "./assets/js/three/three.module.js" } }
+</script>
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand"><span class="live-dot" aria-hidden="true"></span><span class="logo">ORBIT<span class="dot">.</span></span></a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <a href="dashboard.html" class="btn btn-ghost btn-sm" data-i18n="footer.dashboard">Dashboard</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a><a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a><a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a><a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a><a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<div class="tracker-page">
+  <canvas id="tracker-canvas" aria-label="Interactive 3D satellite tracker. Click a satellite to see details."></canvas>
+
+  <div class="tracker-panel glass" style="border-radius:var(--radius-md);padding:var(--space-5)">
+    <h4 class="eyebrow" style="margin-bottom:var(--space-3)" data-i18n="trackerPage.filterObjects">Filter Objects</h4>
+    <label class="tracker-check"><input type="checkbox" checked> <span data-i18n="trackerPage.spaceStations">Space Stations</span></label>
+    <label class="tracker-check"><input type="checkbox" checked> <span data-i18n="trackerPage.starlink">Starlink Constellation</span></label>
+    <label class="tracker-check"><input type="checkbox"> <span data-i18n="trackerPage.debris">Debris</span></label>
+    <p class="text-muted" style="font-size:var(--fs-xs);margin-top:var(--space-4)" data-i18n="trackerPage.clickHint">Click any satellite in the scene to inspect its orbit.</p>
+  </div>
+
+  <div class="tracker-info glass" id="tracker-info" style="border-radius:var(--radius-md);padding:var(--space-5)">
+    <h4 data-i18n="trackerPage.selectSat">Select a satellite</h4>
+    <p class="font-data" style="font-size:var(--fs-xs);color:var(--text-muted)" data-i18n="trackerPage.tapHint">Tap any object in orbit to view telemetry.</p>
+  </div>
+
+  <div class="tracker-speed-wrap glass" style="border-radius:var(--radius-full);padding:var(--space-3) var(--space-5)">
+    <span class="eyebrow" style="margin:0" data-i18n="trackerPage.speed">Speed</span>
+    <input type="range" id="tracker-speed" min="0" max="4" step="0.5" value="1" aria-label="Orbit speed multiplier">
+  </div>
+</div>
+
+<script type="module">
+  import { initLiveTracker } from './js/three/live-tracker-scene.js';
+  import { initNavbar } from './js/interactions/navbar.js';
+  import { i18n } from './js/i18n/engine.js';
+  document.addEventListener('DOMContentLoaded', async () => {
+    initNavbar();
+    initLiveTracker();
+    await i18n.init();
+  });
+</script>
+</body>
+</html>

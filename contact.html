@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact ORBIT</title>
+<meta name="description" content="Get in touch with the ORBIT team.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/sections.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/content-pages.css">
+<link rel="stylesheet" href="css/components/footer.css">
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand"><span class="live-dot" aria-hidden="true"></span><span class="logo">ORBIT<span class="dot">.</span></span></a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <a href="subscribe.html" class="btn btn-ghost btn-sm" data-i18n="navbar.subscribe">Subscribe</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a><a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a><a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a><a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a><a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow" data-i18n="contact.eyebrow">✉️ Get in Touch</p>
+      <h1 data-i18n="contact.title">Contact Us</h1>
+      <p data-i18n="contact.subtitle">Questions, press inquiries, or partnership ideas — we read every message.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <div>
+          <form data-form>
+            <div class="form-field">
+              <input type="text" id="c-name" placeholder=" " required>
+              <label for="c-name" data-i18n="contactPage.fullName">Full Name</label>
+            </div>
+            <div class="form-field">
+              <input type="email" id="c-email" placeholder=" " required>
+              <label for="c-email" data-i18n="contactPage.emailAddr">Email Address</label>
+            </div>
+            <div class="form-field">
+              <input type="text" id="c-subject" placeholder=" " required>
+              <label for="c-subject" data-i18n="contactPage.subject">Subject</label>
+            </div>
+            <div class="form-field">
+              <textarea id="c-message" placeholder=" " required></textarea>
+              <label for="c-message" data-i18n="contactPage.message">Message</label>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="contactPage.send">Send Message</button>
+          </form>
+          <div class="form-success">
+            <span class="rocket">🚀</span>
+            <h3 style="margin-top:var(--space-4)" data-i18n="contactPage.launched">Message Launched!</h3>
+            <p class="text-secondary" data-i18n="contactPage.replyTime">We'll get back to you within 1–2 business days.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="stylized-map" style="margin-bottom:var(--space-6)"><span class="pin">📍</span></div>
+          <div class="sidebar-block">
+            <h5 data-i18n="contactPage.directContact">Direct Contact</h5>
+            <div class="sidebar-link-row"><span data-i18n="contactPage.general">General</span><span class="text-muted">hello@orbit.space</span></div>
+            <div class="sidebar-link-row"><span data-i18n="contactPage.press">Press</span><span class="text-muted">press@orbit.space</span></div>
+            <div class="sidebar-link-row"><span data-i18n="contactPage.partnerships">Partnerships</span><span class="text-muted">partners@orbit.space</span></div>
+          </div>
+          <div class="footer-social" style="margin-top:var(--space-6)">
+            <a href="#" aria-label="X / Twitter">𝕏</a>
+            <a href="#" aria-label="YouTube">▶</a>
+            <a href="#" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0"><p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p></div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

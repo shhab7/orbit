@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost in Space — ORBIT</title>
+<meta name="description" content="This page has drifted out of orbit.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/special-pages.css">
+<script type="importmap">
+{ "imports": { "three": "./assets/js/three/three.module.js" } }
+</script>
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<canvas id="special-canvas" aria-hidden="true"></canvas>
+
+<div class="special-page">
+  <div class="special-content">
+    <div class="glitch" data-text="404">404</div>
+    <h2 data-i18n="notFoundPage.lostInSpace">Lost in Space</h2>
+    <p data-typewriter data-i18n="notFoundPage.description">This transmission drifted outside our tracking range. The page you're looking for doesn't exist.</p>
+    <a href="index.html" class="btn btn-primary"><span data-i18n="notFoundPage.returnToBase">Return to Base</span> <span class="dir-arrow">→</span></a>
+    <p class="redirect-note"><span data-i18n="notFoundPage.autoReturn">Auto-returning to home in</span> <span id="redirect-count">15</span><span data-i18n="notFoundPage.seconds">s</span></p>
+  </div>
+</div>
+
+<script type="module">
+  import * as THREE from 'three';
+  import { createCoreScene } from './js/three/core/scene.js';
+  import { createStarfield } from './js/three/objects/starfield.js';
+  import { initTypewriter } from './js/interactions/typewriter.js';
+  import { i18n } from './js/i18n/engine.js';
+
+  const canvas = document.getElementById('special-canvas');
+  const { scene, camera, renderer } = createCoreScene(canvas);
+  camera.position.set(0, 0, 20);
+  const starfield = createStarfield(6000);
+  scene.add(starfield.points);
+  const clock = new THREE.Clock();
+  function tick() {
+    starfield.update(clock.getDelta());
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  tick();
+
+  await i18n.init();
+  initTypewriter();
+
+  let n = 15;
+  const el = document.getElementById('redirect-count');
+  const timer = setInterval(() => {
+    n--;
+    el.textContent = n;
+    if (n <= 0) { clearInterval(timer); window.location.href = 'index.html'; }
+  }, 1000);
+</script>
+</body>
+</html>

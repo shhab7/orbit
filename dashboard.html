@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Control Dashboard — ORBIT</title>
+<meta name="description" content="Real-time space dashboard — ISS position, space weather, active missions, and satellite tracking.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/dashboard.css">
+<link rel="stylesheet" href="css/components/footer.css">
+<script type="importmap">
+{ "imports": { "three": "./assets/js/three/three.module.js" } }
+</script>
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand"><span class="live-dot" aria-hidden="true"></span><span class="logo">ORBIT<span class="dot">.</span></span></a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <a href="subscribe.html" class="btn btn-ghost btn-sm" data-i18n="navbar.subscribe">Subscribe</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a><a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a><a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a><a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a><a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <div class="dash-header">
+    <div>
+      <h1><span data-i18n="dashPage.missionControl">MISSION CONTROL</span> <span class="text-gold">/</span> <span data-i18n="dashPage.dashboard">DASHBOARD</span></h1>
+      <span class="dash-status" style="margin-top:var(--space-3)"><span class="live-dot" aria-hidden="true"></span> <span data-i18n="dashPage.allSystemsNominal">ALL SYSTEMS NOMINAL</span></span>
+    </div>
+    <div class="dash-clocks">
+      <div><span data-i18n="dashPage.met">MET</span><strong data-met-clock>0d 00:00:00</strong></div>
+      <div><span data-i18n="dashPage.utc">UTC</span><strong data-utc-clock>--:--:--</strong></div>
+    </div>
+  </div>
+
+  <div class="widget-grid">
+    <div class="widget widget-span-2">
+      <h4><span data-i18n="dashPage.earthLive">Earth — Live View</span> <span class="badge badge-active" data-i18n="dashPage.live">Live</span></h4>
+      <canvas id="widget-earth-canvas" class="widget-earth-canvas" aria-label="Rotating earth model"></canvas>
+    </div>
+
+    <div class="widget">
+      <h4 data-i18n="dashPage.issPosition">ISS Position</h4>
+      <div class="iss-coords" data-iss-coords>--.--°, --.--°</div>
+      <p class="text-muted" style="font-size:var(--fs-xs)" data-i18n="dashPage.issMeta">Altitude 408 km · Velocity 27,600 km/h</p>
+    </div>
+
+    <div class="widget">
+      <h4 data-i18n="dashPage.spaceWeather">Space Weather — Kp Index</h4>
+      <canvas id="kp-chart" style="width:100%;height:100px"></canvas>
+      <p class="text-muted" style="font-size:var(--fs-xs);margin-top:var(--space-2)" data-i18n="dashPage.kpMeta">Current: Kp 4 · Minor storm watch</p>
+    </div>
+
+    <div class="widget widget-span-2">
+      <h4 data-i18n="dashPage.activeMissions">Active Missions</h4>
+      <div class="launch-row"><span data-i18n="missionsPage.c1.title">Artemis III</span><span class="badge badge-active" data-i18n="badges.active">Active</span></div>
+      <div class="launch-row"><span data-i18n="missionsPage.c5.title">Europa Clipper</span><span class="badge badge-active" data-i18n="badges.active">Active</span></div>
+      <div class="launch-row"><span data-i18n="missionsPage.c2.title">Starship Mars Transit</span><span class="badge badge-upcoming" data-i18n="badges.upcoming">Upcoming</span></div>
+      <div class="launch-row"><span data-i18n="missionsPage.c3.title">Lunar Gateway Module</span><span class="badge badge-planned" data-i18n="badges.planned">Planned</span></div>
+    </div>
+
+    <div class="widget">
+      <h4 data-i18n="dashPage.satsTracked">Satellites Tracked</h4>
+      <div class="stat-number" style="font-size:var(--fs-3xl)"><span data-counter="9482">0</span></div>
+      <p class="text-muted" style="font-size:var(--fs-xs)" data-i18n="dashPage.updatedEvery60">Updated every 60 seconds</p>
+    </div>
+
+    <div class="widget">
+      <h4 data-i18n="dashPage.upcomingLaunches">Upcoming Launches</h4>
+      <div class="launch-row"><span>Falcon 9 · Starlink G9-4</span><span class="t" data-i18n="dashPage.t2d">T-2d</span></div>
+      <div class="launch-row"><span>Ariane 6 · EarthCare-2</span><span class="t" data-i18n="dashPage.t6d">T-6d</span></div>
+      <div class="launch-row"><span>Neutron · Demo Flight</span><span class="t" data-i18n="dashPage.t11d">T-11d</span></div>
+    </div>
+
+    <div class="widget widget-span-2">
+      <h4 data-i18n="dashPage.dsn">Deep Space Network — Signal Strength</h4>
+      <div class="signal-meter"><span style="width:90px" data-i18n="dashPage.goldstone">Goldstone</span><div class="bar-track"><div class="bar-fill" style="width:88%"></div></div><span>88%</span></div>
+      <div class="signal-meter"><span style="width:90px" data-i18n="dashPage.madrid">Madrid</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span>72%</span></div>
+      <div class="signal-meter"><span style="width:90px" data-i18n="dashPage.canberra">Canberra</span><div class="bar-track"><div class="bar-fill" style="width:95%"></div></div><span>95%</span></div>
+    </div>
+
+    <div class="widget widget-span-2" style="grid-column:1/-1">
+      <h4 data-i18n="dashPage.recentTransmissions">Recent Transmissions</h4>
+      <div class="ticker" style="mask-image:none">
+        <div class="ticker-track" style="animation-duration:22s">
+          <span>SPACEX</span>Starship ready for orbital demonstration test
+          <span>JWST</span>New exoplanet discovered in habitable zone
+          <span>NASA</span>Artemis III crew completes final training milestone
+          <span>SPACEX</span>Starship ready for orbital demonstration test
+          <span>JWST</span>New exoplanet discovered in habitable zone
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="particle-stream" class="dash-footer-canvas" aria-hidden="true"></canvas>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      <p data-i18n="dashPage.autoRefresh">Data refreshes automatically · Last sync just now</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/dashboard/dashboard.js"></script>
+</body>
+</html>

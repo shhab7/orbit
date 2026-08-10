@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tonight's Sky — ORBIT Observatory</title>
+<meta name="description" content="Interactive sky map — constellations, planets, and ISS passes for tonight.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/sections.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/news-card.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/sky-map.css">
+<link rel="stylesheet" href="css/components/page-intro.css">
+<link rel="stylesheet" href="css/components/flip-card.css">
+<link rel="stylesheet" href="css/components/footer.css">
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="logo">ORBIT<span class="dot">.</span></span>
+    </a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html" class="is-active">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <a href="subscribe.html" class="btn btn-ghost btn-sm" data-i18n="navbar.subscribe">Subscribe</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+  <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+  <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+  <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+  <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow" data-i18n="observatory.eyebrow">🔭 Sky Watch</p>
+      <h1 data-i18n="observatory.title">Tonight's Sky</h1>
+      <p data-i18n="observatory.subtitle">Drag the time slider to see how the sky shifts hour by hour from your location.</p>
+    </div>
+  </div>
+
+  <div class="page-intro">
+    <div class="container">
+      <div class="intro-points">
+        <div class="intro-point">
+          <span class="num">1</span>
+          <div><h5 data-i18n="obsPage.intro1.title">No login, no download</h5><p data-i18n="obsPage.intro1.body">The sky map runs in the browser — plug a laptop into a classroom projector and it works immediately.</p></div>
+        </div>
+        <div class="intro-point">
+          <span class="num">2</span>
+          <div><h5 data-i18n="obsPage.intro2.title">Time slider, not just "now"</h5><p data-i18n="obsPage.intro2.body">Move ±12 hours to show a class what the sky looked like at sunset, or will look like at 2am.</p></div>
+        </div>
+        <div class="intro-point">
+          <span class="num">3</span>
+          <div><h5 data-i18n="obsPage.intro3.title">Real pass predictions</h5><p data-i18n="obsPage.intro3.body">ISS pass times and planet visibility below are calculated for tonight, not a stock illustration.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid" style="grid-template-columns:1fr;gap:var(--space-8)">
+        <div class="sky-map-wrap">
+          <canvas id="sky-map" aria-label="Interactive night sky map showing constellations and planets"></canvas>
+          <div class="sky-controls">
+            <span class="eyebrow" style="margin:0">−12h</span>
+            <input type="range" id="sky-time-slider" min="-12" max="12" value="0" step="1" aria-label="Adjust sky time">
+            <span class="eyebrow" style="margin:0">+12h</span>
+            <span class="sky-time-label" id="sky-time-label" data-i18n="obsPage.now">Now</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="grid grid-3" data-reveal>
+        <div>
+          <p class="eyebrow" style="margin-bottom:var(--space-4)" data-i18n="obsPage.visiblePlanets">Visible Planets</p>
+          <div class="planet-card"><span class="name"><span class="dot" style="background:#f4d03f"></span><span data-i18n="obsPage.jupiter">Jupiter</span></span><span class="meta">Rise 18:42 · Mag −2.1</span></div>
+          <div class="planet-card"><span class="name"><span class="dot" style="background:#d4af37"></span><span data-i18n="obsPage.saturn">Saturn</span></span><span class="meta">Rise 20:15 · Mag 0.4</span></div>
+          <div class="planet-card"><span class="name"><span class="dot" style="background:#ff3366"></span><span data-i18n="obsPage.mars">Mars</span></span><span class="meta">Set 02:10 · Mag 0.8</span></div>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:var(--space-4)" data-i18n="obsPage.issPasses">ISS Pass Predictions</p>
+          <div class="planet-card"><span class="name"><span class="dot" style="background:var(--neon-cyan)"></span><span data-i18n="obsPage.tonight">Tonight</span></span><span class="meta">21:04 · 6 min · Mag −3.4</span></div>
+          <div class="planet-card"><span class="name"><span class="dot" style="background:var(--neon-cyan)"></span><span data-i18n="obsPage.tomorrow">Tomorrow</span></span><span class="meta">20:18 · 4 min · Mag −2.8</span></div>
+        </div>
+        <div>
+          <p class="eyebrow" style="margin-bottom:var(--space-4)" data-i18n="obsPage.moonPhase">Moon Phase</p>
+          <div class="planet-card"><span class="name">🌔 <span data-i18n="obsPage.waxingGibbous">Waxing Gibbous</span></span><span class="meta">78% illuminated</span></div>
+          <p class="text-secondary" style="font-size:var(--fs-sm)" data-i18n="obsPage.moonNote">Best deep-sky viewing after moonset, around 02:30 local time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-narrow">
+      <p class="eyebrow" style="margin-bottom:var(--space-3)" data-i18n="obsPage.readingNumbers">Reading the Numbers</p>
+      <h2 class="section-title" style="margin-bottom:var(--space-6)" data-i18n="obsPage.magnitudeTitle">What "magnitude" actually means</h2>
+      <p style="color:var(--text-secondary);font-size:var(--fs-lg);margin-bottom:var(--space-4)" data-i18n="obsPage.mag1">Every object above lists a magnitude — Jupiter at −2.1, the ISS at −3.4. The scale runs backwards: lower numbers are brighter, and each full step down is roughly 2.5 times brighter than the one above it. A magnitude −1 object isn't "a bit brighter" than magnitude 4 — it's in a different class of visibility entirely.</p>
+      <p style="color:var(--text-secondary);font-size:var(--fs-lg);margin-bottom:var(--space-4)" data-i18n="obsPage.mag2">For reference: the faintest stars visible to the naked eye from a genuinely dark site sit around magnitude 6. From a typical suburban backyard with streetlights nearby, that limit drops closer to magnitude 4 — which is why a "clear night" in the city still shows a fraction of what a rural sky reveals.</p>
+      <p style="color:var(--text-secondary);font-size:var(--fs-lg)" data-i18n="obsPage.mag3">It's also why the ISS pass above is easy to spot moving steadily across the sky with nothing but your eyes, while the deep-sky objects in the gallery below need a telescope and a dark location — even though both are described on the same numeric scale.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="eyebrow" data-i18n="obsPage.community">Community</p><h2 class="section-title" data-i18n="obsPage.galleryTitle">Deep-Sky Gallery</h2></div>
+      </div>
+      <p class="text-secondary" style="max-width:640px;margin-bottom:var(--space-10)" data-i18n="obsPage.galleryHint">Hover a card — or tap it on mobile — to flip it and see the real distance, designation, and what you'd actually need to see it yourself.</p>
+      <div class="grid grid-4" data-reveal>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic.jpg?width=600" alt="Orion Nebula" loading="lazy">
+              <div class="label"><h3 data-i18n="obsPage.orion.name">Orion Nebula</h3><span>MAG 4.0</span></div>
+            </div>
+            <div class="flip-card-back">
+              <span class="designation" data-i18n="obsPage.orion.designation">M42 · 1,344 light-years</span>
+              <p data-i18n="obsPage.orion.fact">A stellar nursery visible to the naked eye as the fuzzy "star" in Orion's sword. Binoculars resolve it as a distinct glowing patch within an hour of full darkness.</p>
+              <span class="flip-hint">↺</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/M31_Andromeda-Galaxy_Deep-Field-Hubble.jpg?width=600" alt="Andromeda Galaxy" loading="lazy">
+              <div class="label"><h3 data-i18n="obsPage.andromeda.name">Andromeda Galaxy</h3><span>MAG 3.4</span></div>
+            </div>
+            <div class="flip-card-back">
+              <span class="designation" data-i18n="obsPage.andromeda.designation">M31 · 2.5 million light-years</span>
+              <p data-i18n="obsPage.andromeda.fact">The most distant object visible to the naked eye. Look for a faint smudge above the Great Square of Pegasus on a moonless night, well away from city lights.</p>
+              <span class="flip-hint">↺</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Saturn_PIA06077.jpg?width=600" alt="Saturn" loading="lazy">
+              <div class="label"><h3 data-i18n="obsPage.saturnCard.name">Saturn</h3><span>MAG 0.4</span></div>
+            </div>
+            <div class="flip-card-back">
+              <span class="designation" data-i18n="obsPage.saturnCard.designation">Rings span 282,000 km</span>
+              <p data-i18n="obsPage.saturnCard.fact">Imaged by the Cassini orbiter before its 2017 atmospheric entry. Even a small backyard telescope resolves the rings as a distinct disk separate from the planet.</p>
+              <span class="flip-hint">↺</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" tabindex="0">
+          <div class="flip-card-inner">
+            <div class="flip-card-front">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/ESO_-_Milky_Way.jpg?width=600" alt="Milky Way galactic center" loading="lazy">
+              <div class="label"><h3 data-i18n="obsPage.milkyway.name">Milky Way Core</h3><span>MAG 6.0</span></div>
+            </div>
+            <div class="flip-card-back">
+              <span class="designation" data-i18n="obsPage.milkyway.designation">~26,000 light-years, toward Sagittarius</span>
+              <p data-i18n="obsPage.milkyway.fact">Best seen from a dark-sky site in summer, when the galactic core rises high enough to photograph with a basic camera on a tripod and a long exposure.</p>
+              <span class="flip-hint">↺</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="logo">ORBIT<span class="dot">.</span></span><p data-i18n="footer.tagline">An immersive space portal covering missions, observatory data, education, and the newspace industry.</p></div>
+      <div class="footer-col"><h5 data-i18n="footer.explore">Explore</h5><a href="missions.html" data-i18n="navbar.missions">Missions</a><a href="observatory.html" data-i18n="navbar.observatory">Observatory</a><a href="edtech.html" data-i18n="navbar.edtech">EdTech</a><a href="startup.html" data-i18n="navbar.startup">Startup</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.platform">Platform</h5><a href="dashboard.html" data-i18n="footer.dashboard">Dashboard</a><a href="data-center.html" data-i18n="navbar.dataCenter">Data Center</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.company">Company</h5><a href="about.html" data-i18n="footer.about">About</a><a href="contact.html" data-i18n="footer.contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p></div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscribe — ORBIT</title>
+<meta name="description" content="Choose your ORBIT plan — Explorer, Voyager, or Commander.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/sections.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/content-pages.css">
+<link rel="stylesheet" href="css/components/footer.css">
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand"><span class="live-dot" aria-hidden="true"></span><span class="logo">ORBIT<span class="dot">.</span></span></a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a><a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a><a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a><a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a><a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <div class="page-header" style="text-align:center">
+    <div class="container">
+      <p class="eyebrow" data-i18n="subscribe.eyebrow">🚀 Join the Crew</p>
+      <h1 data-i18n="subscribe.title">Choose Your Orbit</h1>
+      <p style="margin-inline:auto" data-i18n="subscribe.subtitle">Start free. Upgrade when you're ready to go deeper.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="pricing-card">
+          <div class="pricing-name" data-i18n="subPage.explorer">Explorer</div>
+          <div class="pricing-price" data-i18n="subPage.free">Free</div>
+          <ul class="pricing-features">
+            <li>✓ <span data-i18n="subPage.f1">Daily news digest</span></li>
+            <li>✓ <span data-i18n="subPage.f2">Basic sky map</span></li>
+            <li>✓ <span data-i18n="subPage.f3">Mission timeline</span></li>
+            <li style="color:var(--text-muted)">✕ <span data-i18n="subPage.f4">Live dashboard</span></li>
+            <li style="color:var(--text-muted)">✕ <span data-i18n="subPage.f5">Data exports</span></li>
+          </ul>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center" data-i18n="subPage.getStarted">Get Started</button>
+        </div>
+
+        <div class="pricing-card is-featured">
+          <span class="badge badge-active badge-popular" data-i18n="subPage.mostPopular">Most Popular</span>
+          <div class="pricing-name" data-i18n="subPage.voyager">Voyager</div>
+          <div class="pricing-price">$9<span>/month</span></div>
+          <ul class="pricing-features">
+            <li>✓ <span data-i18n="subPage.f6">Everything in Explorer</span></li>
+            <li>✓ <span data-i18n="subPage.f7">Full live dashboard</span></li>
+            <li>✓ <span data-i18n="subPage.f8">Real-time satellite tracker</span></li>
+            <li>✓ <span data-i18n="subPage.f9">Ad-free reading</span></li>
+            <li style="color:var(--text-muted)">✕ <span data-i18n="subPage.f10">API access</span></li>
+          </ul>
+          <button class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="subPage.startTrial">Start 7-Day Trial</button>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-name" data-i18n="subPage.commander">Commander</div>
+          <div class="pricing-price">$29<span>/month</span></div>
+          <ul class="pricing-features">
+            <li>✓ <span data-i18n="subPage.f11">Everything in Voyager</span></li>
+            <li>✓ <span data-i18n="subPage.f12">Data Center exports (CSV/JSON)</span></li>
+            <li>✓ <span data-i18n="subPage.f10">API access</span></li>
+            <li>✓ <span data-i18n="subPage.f13">Priority support</span></li>
+            <li>✓ <span data-i18n="subPage.f14">Early feature access</span></li>
+          </ul>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center" data-i18n="subPage.contactSales">Contact Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="subPage.details">Details</p><h2 class="section-title" data-i18n="subPage.comparePlans">Compare Plans</h2></div></div>
+      <div style="overflow-x:auto" data-reveal>
+        <table class="data-table" style="min-width:600px">
+          <thead><tr><th data-i18n="subPage.feature">Feature</th><th data-i18n="subPage.explorer">Explorer</th><th data-i18n="subPage.voyager">Voyager</th><th data-i18n="subPage.commander">Commander</th></tr></thead>
+          <tbody>
+            <tr><td data-i18n="subPage.f1">Daily news digest</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td data-i18n="subPage.f4">Live dashboard</td><td>—</td><td>✓</td><td>✓</td></tr>
+            <tr><td data-i18n="subPage.satTracker">Satellite tracker</td><td>—</td><td>✓</td><td>✓</td></tr>
+            <tr><td data-i18n="subPage.f5">Data exports</td><td>—</td><td>—</td><td>✓</td></tr>
+            <tr><td data-i18n="subPage.f10">API access</td><td>—</td><td>—</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:760px">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="subPage.faq">FAQ</p><h2 class="section-title" data-i18n="subPage.commonQuestions">Common Questions</h2></div></div>
+      <div data-reveal>
+        <div class="accordion-item">
+          <button class="accordion-trigger"><span data-i18n="subPage.q1">Can I cancel anytime?</span><span class="plus">+</span></button>
+          <div class="accordion-panel"><p data-i18n="subPage.a1">Yes — cancel from your account settings at any time, no questions asked. You'll keep access until the end of your billing period.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger"><span data-i18n="subPage.q2">Is there a student discount?</span><span class="plus">+</span></button>
+          <div class="accordion-panel"><p data-i18n="subPage.a2">Yes, verified students get 40% off Voyager. Contact support with your .edu email to apply.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger"><span data-i18n="subPage.q3">Do you offer team plans?</span><span class="plus">+</span></button>
+          <div class="accordion-panel"><p data-i18n="subPage.a3">Commander includes up to 5 seats. For larger teams, reach out to sales for custom pricing.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="newsletter" data-reveal>
+        <h2 data-i18n="subPage.notReady">Not ready yet?</h2>
+        <p data-i18n="subPage.newsletterBody">Join the free newsletter and we'll let you know when Voyager gets new features.</p>
+        <form class="newsletter-form" data-form onsubmit="event.preventDefault()">
+          <label class="sr-only" for="sub-email">Email address</label>
+          <input id="sub-email" type="email" placeholder="your@email.com" data-i18n="newsletter.placeholder" data-i18n-attr="placeholder" required>
+          <button type="submit" class="btn btn-primary" data-i18n="newsletter.cta">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0"><p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p></div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

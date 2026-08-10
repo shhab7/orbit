@@ -1,0 +1,70 @@
+═══════════════════════════════════════════════════════════════
+  ORBIT SPACE SYSTEM PRO — Offline Mode Guide
+═══════════════════════════════════════════════════════════════
+
+HOW IT WORKS
+────────────
+ORBIT uses a Service Worker (sw/sw.js) to cache every page, script,
+and stylesheet locally. Once a visitor has loaded the site once,
+it keeps working with no internet connection.
+
+IT'S ALREADY ENABLED
+──────────────────────
+1. The Service Worker lives at sw/sw.js
+2. It's registered automatically in js/main.js:
+
+   if ('serviceWorker' in navigator) {
+     navigator.serviceWorker.register('sw/sw.js');
+   }
+
+3. On first visit, the browser caches:
+   • All 14 HTML pages
+   • All CSS files
+   • All JS modules
+4. On subsequent visits — even fully offline:
+   • The site loads instantly from cache
+   • The Three.js Earth still renders (Three.js itself is fetched
+     from esm.sh on first load and cached opportunistically by the
+     service worker's runtime fetch handler)
+   • Every page still works and navigates correctly
+
+WHAT'S CACHED
+─────────────
+✅ HTML, CSS, JS (pre-cached on install)
+✅ i18n JSON translation files
+⚠️  Google Fonts / Three.js CDN — cached the first time they're
+    successfully fetched, not pre-cached (since they're 3rd-party
+    domains); if the very first visit is offline, fonts/3D won't
+    have anything to serve from cache yet
+❌ Any future "live" API data you wire up yourself (requires a
+    connection, unless you add your own caching strategy for it)
+
+CUSTOMIZING THE CACHE LIST
+─────────────────────────────
+Edit: sw/sw.js
+
+const CACHE_NAME = 'orbit-v1';
+const urlsToCache = [
+  '/',
+  'index.html',
+  'css/base/variables.css',
+  // add any new file you create here
+];
+
+Whenever you add a new page or asset file, add its path to this
+array so it's available offline too.
+
+FORCING AN UPDATE / CLEARING THE CACHE
+───────────────────────────────────────
+In browser DevTools:
+  Application → Service Workers → Unregister
+Or bump the version string in sw.js:
+  const CACHE_NAME = 'orbit-v2';
+Old caches are automatically deleted on the next activation.
+
+TESTING OFFLINE MODE
+──────────────────────
+1. Open the site through a local server (see 01-setup-guide.txt)
+2. Open DevTools → Network tab → check "Offline"
+3. Refresh the page
+4. The site should still load and function

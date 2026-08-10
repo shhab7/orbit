@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NewSpace Directory — ORBIT Startup</title>
+<meta name="description" content="Track the newspace industry — startups, funding rounds, and open roles.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/sections.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/footer.css">
+<link rel="stylesheet" href="css/components/page-intro.css">
+<style>
+  .chart-wrap { border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: var(--space-6); background: var(--space-navy); }
+  #funding-chart { width: 100%; height: 260px; }
+  .job-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); padding: var(--space-4); border-bottom: 1px solid var(--glass-border); }
+  .job-row:last-child { border-bottom: none; }
+</style>
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand"><span class="live-dot" aria-hidden="true"></span><span class="logo">ORBIT<span class="dot">.</span></span></a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html" class="is-active">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <a href="subscribe.html" class="btn btn-ghost btn-sm" data-i18n="navbar.subscribe">Subscribe</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a><a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a><a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a><a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a><a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow" data-i18n="startup.eyebrow">💼 NewSpace</p>
+      <h1 data-i18n="startup.title">NewSpace Directory</h1>
+      <p data-i18n="startup.subtitle">Startups, funding rounds, and open roles across the commercial space industry.</p>
+    </div>
+  </div>
+
+  <div class="page-intro">
+    <div class="container">
+      <div class="intro-points">
+        <div class="intro-point">
+          <span class="num">1</span>
+          <div><h5 data-i18n="startupPage.intro1.title">Funding stage, not just a logo</h5><p data-i18n="startupPage.intro1.body">Every directory card shows the last known round and headcount — the numbers an investor actually checks first.</p></div>
+        </div>
+        <div class="intro-point">
+          <span class="num">2</span>
+          <div><h5 data-i18n="startupPage.intro2.title">Get listed</h5><p data-i18n="startupPage.intro2.body">Run a NewSpace company? The directory is meant to be a reference point — reach out through Contact to be added.</p></div>
+        </div>
+        <div class="intro-point">
+          <span class="num">3</span>
+          <div><h5 data-i18n="startupPage.intro3.title">Jobs, updated separately</h5><p data-i18n="startupPage.intro3.body">The board below pulls from company career pages directly, so postings don't go stale the way a manual list would.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar glass">
+        <select aria-label="Sector"><option data-i18n="startupPage.allSectors">All Sectors</option><option data-i18n="categories.launch">Launch</option><option data-i18n="startupPage.satellites">Satellites</option><option data-i18n="startupPage.inSpaceMfg">In-Space Manufacturing</option></select>
+        <select aria-label="Funding Stage"><option data-i18n="startupPage.allStages">All Stages</option><option data-i18n="startupPage.seed">Seed</option><option data-i18n="startupPage.seriesA">Series A</option><option data-i18n="startupPage.seriesBplus">Series B+</option></select>
+        <select aria-label="Country"><option data-i18n="startupPage.allCountries">All Countries</option><option data-i18n="startupPage.usa">USA</option><option data-i18n="startupPage.germany">Germany</option><option data-i18n="startupPage.japan">Japan</option></select>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="dir-card">
+          <div class="dir-logo">🛰️</div>
+          <h4 data-i18n="startupPage.co1.name">Orbital Fiber Co.</h4>
+          <p class="text-secondary" style="font-size:var(--fs-sm)" data-i18n="startupPage.co1.desc">In-space manufacturing of fiber optics.</p>
+          <div class="dir-meta"><span data-i18n="startupPage.seriesB">Series B</span><span data-i18n="startupPage.co1.stats">$85M · 120 emp.</span></div>
+        </div>
+        <div class="dir-card">
+          <div class="dir-logo">🎯</div>
+          <h4 data-i18n="startupPage.co2.name">DebrisWatch AI</h4>
+          <p class="text-secondary" style="font-size:var(--fs-sm)" data-i18n="startupPage.co2.desc">AI-driven space situational awareness.</p>
+          <div class="dir-meta"><span data-i18n="startupPage.seed">Seed</span><span data-i18n="startupPage.co2.stats">$6M · 18 emp.</span></div>
+        </div>
+        <div class="dir-card">
+          <div class="dir-logo">🚀</div>
+          <h4 data-i18n="startupPage.co3.name">Helion Launch Systems</h4>
+          <p class="text-secondary" style="font-size:var(--fs-sm)" data-i18n="startupPage.co3.desc">Small-satellite dedicated launch vehicles.</p>
+          <div class="dir-meta"><span data-i18n="startupPage.seriesA">Series A</span><span data-i18n="startupPage.co3.stats">$32M · 64 emp.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="startupPage.capital">Capital</p><h2 class="section-title" data-i18n="startupPage.fundingTracker">Funding Tracker</h2></div></div>
+      <div class="chart-wrap" data-reveal>
+        <canvas id="funding-chart" aria-label="Monthly newspace funding trend, in millions of dollars"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="startupPage.careers">Careers</p><h2 class="section-title" data-i18n="startupPage.jobBoard">Job Board</h2></div></div>
+      <div class="glass" style="border-radius:var(--radius-md)" data-reveal>
+        <div class="job-row"><span><strong data-i18n="startupPage.job1.title">Propulsion Engineer</strong> · <span data-i18n="startupPage.co1.name">Orbital Fiber Co.</span></span><span class="text-muted font-data" style="font-size:var(--fs-xs)" data-i18n="startupPage.job1.meta">Remote · $145k–$190k</span></div>
+        <div class="job-row"><span><strong data-i18n="startupPage.job2.title">Avionics Software Lead</strong> · <span data-i18n="startupPage.co3.name">Helion Launch Systems</span></span><span class="text-muted font-data" style="font-size:var(--fs-xs)" data-i18n="startupPage.job2.meta">Hawthorne, CA · $160k–$210k</span></div>
+        <div class="job-row"><span><strong data-i18n="startupPage.job3.title">ML Engineer, Debris Tracking</strong> · <span data-i18n="startupPage.co2.name">DebrisWatch AI</span></span><span class="text-muted font-data" style="font-size:var(--fs-xs)" data-i18n="startupPage.job3.meta">Remote · $130k–$175k</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="logo">ORBIT<span class="dot">.</span></span><p data-i18n="footer.tagline">An immersive space portal covering missions, observatory data, education, and the newspace industry.</p></div>
+      <div class="footer-col"><h5 data-i18n="footer.explore">Explore</h5><a href="missions.html" data-i18n="navbar.missions">Missions</a><a href="observatory.html" data-i18n="navbar.observatory">Observatory</a><a href="edtech.html" data-i18n="navbar.edtech">EdTech</a><a href="startup.html" data-i18n="navbar.startup">Startup</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.platform">Platform</h5><a href="dashboard.html" data-i18n="footer.dashboard">Dashboard</a><a href="data-center.html" data-i18n="navbar.dataCenter">Data Center</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.company">Company</h5><a href="about.html" data-i18n="footer.about">About</a><a href="contact.html" data-i18n="footer.contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p></div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

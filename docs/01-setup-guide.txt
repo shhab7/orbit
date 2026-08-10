@@ -1,0 +1,78 @@
+═══════════════════════════════════════════════════════════════
+  ORBIT SPACE SYSTEM PRO — Setup Guide
+  Version 1.0 | 2026
+═══════════════════════════════════════════════════════════════
+
+REQUIREMENTS
+────────────
+• Modern browser: Chrome 90+, Firefox 88+, Safari 14+, Edge 90+
+• A local web server (required — Three.js modules, i18n JSON
+  files, and the service worker are all blocked by the browser
+  when a page is opened directly as a file:// path)
+• Optional: Node.js 18+ if you prefer `npx serve` over Python
+
+INSTALLATION (2 Minutes)
+────────────────────────
+1. Extract orbit-space-system-pro.zip to your project folder
+2. Start a local server — any of these work:
+   • VS Code: install the "Live Server" extension → right-click
+     index.html → "Open with Live Server"
+   • Terminal: python -m http.server 8000
+   • Node: npx serve .
+3. Open the address it gives you (e.g. http://127.0.0.1:5500 or
+   http://localhost:8000) in your browser.
+4. Done! The Earth should be rotating in the hero section of
+   index.html, and the mini Earth widget spinning on dashboard.html.
+
+IMPORTANT: the URL bar MUST start with http:// or https://
+Never file:///C:/... — ES modules and fetch() for the i18n JSON
+files are silently blocked by the browser's CORS policy on the
+file:// protocol, which will make text, tabs, and the 3D scene
+appear broken even though nothing is actually wrong with the code.
+
+FILE STRUCTURE
+──────────────
+orbit-space-system-pro/
+├── index.html, dashboard.html, ... ← 14 page templates (root level)
+├── css/
+│   ├── base/        ← variables, reset, typography, animations, utilities
+│   ├── components/  ← one file per UI component (navbar, hero, cards...)
+│   └── layouts/      ← grid, section spacing, responsive overrides
+├── js/
+│   ├── three/        ← Three.js scene, Earth, starfield, satellites
+│   ├── interactions/  ← navbar, tabs, scroll-reveal, forms, etc.
+│   ├── dashboard/     ← widgets specific to dashboard.html
+│   ├── data-center/   ← charts + table specific to data-center.html
+│   ├── i18n/          ← engine.js + 5 language JSON files
+│   └── main.js        ← single entry point imported by every page
+├── sw/sw.js           ← service worker (offline mode)
+└── docs/              ← guides (you are here!)
+
+TROUBLESHOOTING
+───────────────
+Q: Earth not showing, or tabs/buttons feel "dead"?
+A: You're almost certainly opening the file directly (file://).
+   Use a local server as described above.
+
+Q: Fonts look like the system default?
+A: Check your internet connection — fonts load from Google Fonts.
+   For a fully offline build, download the font files and update
+   the @import in css/base/typography.css to point at local files.
+
+Q: RTL not working for Arabic?
+A: The i18n engine sets <html dir="rtl"> automatically when you
+   switch to Arabic. If you're hardcoding a page, add
+   dir="rtl" lang="ar" to the <html> tag yourself.
+
+Q: Three.js slow on mobile / low-end laptop?
+A: js/three/main-three.js already auto-detects screens under
+   768px and reduces star count + disables satellites. You can
+   tune the thresholds there.
+
+NEXT STEPS
+──────────
+→ Read 02-customization-guide.txt to personalize your site
+→ Read 03-three-js-guide.txt to modify the 3D scene
+→ Read 04-dashboard-guide.txt to add/edit dashboard widgets
+→ Read 05-offline-guide.txt to enable offline mode
+→ Read 06-rtl-guide.txt to add more languages

@@ -1,0 +1,625 @@
+{
+  "navbar": {
+    "home": "Earth",
+    "missions": "Missions",
+    "observatory": "Observatory",
+    "edtech": "EdTech",
+    "startup": "Startup",
+    "dataCenter": "Data Center",
+    "subscribe": "Subscribe",
+    "live": "Live from Orbit"
+  },
+  "hero": {
+    "tag": "Live from Orbit",
+    "title1": "Let's Explore the",
+    "title2": "Universe",
+    "subtitle": "From NASA's Artemis crewed lunar landings to SpaceX's ambitious Starship Mars timeline, the next decade will reshape human history among the stars.",
+    "cta1": "View Missions",
+    "cta2": "Learn More"
+  },
+  "stats": {
+    "satellites": "Active Satellites",
+    "launches": "SpaceX Launches",
+    "exoplanets": "Exoplanets This Year",
+    "humans": "Humans in Space Now"
+  },
+  "newsletter": {
+    "title": "Stay in Orbit",
+    "subtitle": "Receive mission updates, launch alerts, and discoveries directly in your inbox — no noise, just signal.",
+    "placeholder": "your@email.com",
+    "cta": "Subscribe"
+  },
+  "footer": {
+    "explore": "Explore",
+    "platform": "Platform",
+    "company": "Company",
+    "rights": "All rights reserved.",
+    "tagline": "An immersive space portal covering missions, observatory data, education, and the newspace industry.",
+    "dashboard": "Dashboard",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "common": {
+    "readMore": "Read Transmission",
+    "viewAll": "View All",
+    "loadMore": "Load More Transmissions"
+  },
+  "missions": {
+    "eyebrow": "🚀 Mission Control",
+    "title": "Active Missions",
+    "subtitle": "A live record of humanity's journeys beyond Earth — from crewed lunar returns to the first steps toward Mars."
+  },
+  "news": {
+    "eyebrow": "📰 Transmissions",
+    "title": "Space News Feed",
+    "subtitle": "Every launch, discovery, and milestone — as it happens."
+  },
+  "observatory": {
+    "eyebrow": "🔭 Sky Watch",
+    "title": "Tonight's Sky",
+    "subtitle": "Drag the time slider to see how the sky shifts hour by hour from your location."
+  },
+  "edtech": {
+    "eyebrow": "🎓 Space Academy",
+    "title": "Learn the Science of Space",
+    "subtitle": "Interactive courses on orbital mechanics, propulsion, and observation — built for curious minds at any level."
+  },
+  "startup": {
+    "eyebrow": "💼 NewSpace",
+    "title": "NewSpace Directory",
+    "subtitle": "Startups, funding rounds, and open roles across the commercial space industry."
+  },
+  "dataCenterPage": {
+    "eyebrow": "📊 Analytics",
+    "title": "Data Center",
+    "subtitle": "Raw numbers behind the industry — launches, funding, infrastructure, and live tracking data."
+  },
+  "contact": {
+    "eyebrow": "✉️ Get in Touch",
+    "title": "Contact Us",
+    "subtitle": "Questions, press inquiries, or partnership ideas — we read every message."
+  },
+  "subscribe": {
+    "eyebrow": "🚀 Join the Crew",
+    "title": "Choose Your Orbit",
+    "subtitle": "Start free. Upgrade when you're ready to go deeper."
+  },
+  "audience": {
+    "eyebrow": "One Platform, Three Missions",
+    "title": "Built to be reused, not just admired",
+    "subtitle": "ORBIT isn't one blog template wearing a space theme — it's the same live-data foundation shaped three different ways. Hover a path below to see it reflected in the scene above.",
+    "journalist": {
+      "label": "For Space Journalists & Bloggers",
+      "title": "Publish at the speed of a launch window",
+      "body": "Every news template ships with a live launch countdown, an auto-updating transmission ticker, and layouts built for breaking coverage — so a scrub doesn't mean rebuilding your homepage at 2am.",
+      "cta": "See the News Desk"
+    },
+    "educator": {
+      "label": "For Science & Physics Teachers",
+      "title": "Turn orbital mechanics into something students can see",
+      "body": "The Observatory's sky map and EdTech's orbital-transfer simulator are built to run on a classroom projector, not just explain in a textbook — students move the sliders themselves.",
+      "cta": "Open the Classroom Tools"
+    },
+    "agency": {
+      "label": "For Private Space Companies",
+      "title": "Look like an agency, not a landing page",
+      "body": "Data Center gives investors a sortable satellite registry and funding charts on day one. Dashboard gives your ops team a live mission-control view — without hiring a design team.",
+      "cta": "View Agency Tools"
+    }
+  },
+  "content": {
+    "eyebrow": "Mission Log",
+    "title": "Latest Transmissions"
+  },
+  "tabs": {
+    "news": "News",
+    "observatory": "Observatory",
+    "edtech": "EdTech",
+    "startup": "Startup"
+  },
+  "news1": {
+    "cat": "Launch",
+    "date": "Jan 14, 2026",
+    "title": "SpaceX Starship Ready for Orbital Test",
+    "body": "The most powerful rocket ever built prepares for its critical orbital demonstration mission."
+  },
+  "news2": {
+    "cat": "Research",
+    "date": "Jan 12, 2026",
+    "title": "New Exoplanet Discovered in Habitable Zone",
+    "body": "JWST confirms atmospheric signatures suggesting water vapor on distant world."
+  },
+  "obs1": {
+    "cat": "Sky Watch",
+    "date": "Tonight",
+    "title": "Saturn's Rings Visible at Peak Tilt",
+    "body": "The best viewing window of the decade opens this week for backyard telescopes."
+  },
+  "obs2": {
+    "cat": "Meteor Shower",
+    "date": "Jan 18",
+    "title": "Quadrantids Peak This Weekend",
+    "body": "Up to 80 meteors per hour expected under dark, moonless skies."
+  },
+  "obs3": {
+    "cat": "Deep Sky",
+    "date": "Jan 09",
+    "title": "Andromeda Galaxy Imaging Guide",
+    "body": "A beginner-friendly walkthrough for capturing our nearest galactic neighbor."
+  },
+  "edu1": {
+    "cat": "Course",
+    "date": "6 Weeks",
+    "title": "Orbital Mechanics for Beginners",
+    "body": "Understand gravity wells, transfer orbits, and delta-v with interactive simulations."
+  },
+  "edu2": {
+    "cat": "Course",
+    "date": "4 Weeks",
+    "title": "Rocket Propulsion Fundamentals",
+    "body": "From Tsiolkovsky's equation to modern methalox engines."
+  },
+  "edu3": {
+    "cat": "Workshop",
+    "date": "2 Weeks",
+    "title": "Reading Astronomical Data",
+    "body": "Learn to interpret spectra, light curves, and telescope survey data."
+  },
+  "su1": {
+    "cat": "Series B",
+    "date": "$85M",
+    "title": "Orbital Manufacturing Startup Raises Series B",
+    "body": "In-space manufacturing of fiber optics moves toward commercial scale."
+  },
+  "su2": {
+    "cat": "Seed",
+    "date": "$6M",
+    "title": "Debris-Tracking AI Startup Emerges from Stealth",
+    "body": "A new player enters the fast-growing space situational awareness market."
+  },
+  "su3": {
+    "cat": "Hiring",
+    "date": "140 Roles",
+    "title": "NewSpace Job Market Report — Q1 2026",
+    "body": "Propulsion and avionics engineers remain the most in-demand roles."
+  },
+  "badges": {
+    "active": "Active",
+    "upcoming": "Upcoming",
+    "planned": "Planned",
+    "completed": "Completed"
+  },
+  "missionsPage": {
+    "intro1": {
+      "title": "Status badges",
+      "body": "Active, Upcoming, Planned, or Completed — updated whenever an agency changes a mission's public schedule."
+    },
+    "intro2": {
+      "title": "Progress bars",
+      "body": "Percentage complete against publicly announced milestones — not a countdown clock, since space schedules slip."
+    },
+    "intro3": {
+      "title": "Built for citing",
+      "body": "Each entry is dated so you can reference the exact status at the time you read it — useful if you're writing about it."
+    },
+    "t1": {
+      "title": "Artemis III — Crewed Lunar Landing",
+      "body": "NASA's first crewed lunar landing since Apollo 17, targeting the lunar south pole. Crew currently in final training rotation."
+    },
+    "t2": {
+      "title": "Starship — First Crewed Mars Transit Test",
+      "body": "SpaceX's uncrewed Mars transit demonstration, validating life-support and re-entry systems ahead of crewed flights."
+    },
+    "t3": {
+      "title": "Lunar Gateway — Habitation Module Launch",
+      "body": "The first permanently crewed habitation module docks with the lunar Gateway station in preparation for sustained presence."
+    },
+    "rosterEyebrow": "Mission Roster",
+    "rosterTitle": "All Missions",
+    "filterAll": "All",
+    "c1": {
+      "title": "Artemis III",
+      "body": "Crewed lunar south pole landing."
+    },
+    "c2": {
+      "title": "Starship Mars Transit",
+      "body": "Uncrewed validation flight to Mars orbit."
+    },
+    "c3": {
+      "title": "Lunar Gateway Module",
+      "body": "Habitation module docking sequence."
+    },
+    "c4": {
+      "title": "Artemis II",
+      "body": "Crewed lunar flyby mission — success."
+    },
+    "c5": {
+      "title": "Europa Clipper",
+      "body": "En route to study Jupiter's icy moon."
+    },
+    "c6": {
+      "title": "Dragon XL Cargo Run 12",
+      "body": "Resupply mission to Lunar Gateway."
+    }
+  },
+  "categories": {
+    "launch": "Launch",
+    "research": "Research",
+    "policy": "Policy"
+  },
+  "newsPage": {
+    "intro1": {
+      "title": "Sourced, not summarized",
+      "body": "Every article links back to the originating agency or outlet — this feed aggregates and dates, it doesn't rewrite the reporting."
+    },
+    "intro2": {
+      "title": "Filter by what you cover",
+      "body": "Narrow by category, source, or search — useful if you're only tracking launches, or only policy."
+    },
+    "intro3": {
+      "title": "Embeddable for blogs",
+      "body": "The featured-article layout is built to be screenshotted or linked directly into a newsletter or blog post."
+    },
+    "searchPlaceholder": "Search news…",
+    "allCategories": "All Categories",
+    "allSources": "All Sources",
+    "sortNewest": "Newest",
+    "sortPopular": "Popular",
+    "sortTrending": "Trending",
+    "featuredBody": "The most powerful rocket ever built prepares for its critical orbital demonstration mission, marking a pivotal step toward routine Mars transit capability.",
+    "m1": {
+      "title": "New Exoplanet in Habitable Zone",
+      "body": "JWST confirms atmospheric water vapor signatures."
+    },
+    "m2": {
+      "title": "New Orbital Debris Regulations Proposed",
+      "body": "UN committee drafts binding cleanup requirements."
+    },
+    "m3": {
+      "title": "Ariane 6 Completes Fourth Flight",
+      "body": "ESA's heavy-lift rocket deploys twin telecom satellites."
+    },
+    "m4": {
+      "title": "Ice Deposits Mapped at Lunar South Pole",
+      "body": "New radar data refines future landing site selection."
+    },
+    "m5": {
+      "title": "Rocket Lab Neutron Nears Debut",
+      "body": "Reusable medium-lift rocket enters final qualification."
+    },
+    "m6": {
+      "title": "Artemis Accords Gains Two New Signatories",
+      "body": "International lunar exploration framework continues to grow."
+    },
+    "trending": "Trending",
+    "trend1": "Starship orbital test",
+    "trend2": "New exoplanet found",
+    "trend3": "Artemis III training",
+    "categoriesHeading": "Categories"
+  },
+  "obsPage": {
+    "intro1": {
+      "title": "No login, no download",
+      "body": "The sky map runs in the browser — plug a laptop into a classroom projector and it works immediately."
+    },
+    "intro2": {
+      "title": "Time slider, not just \"now\"",
+      "body": "Move ±12 hours to show a class what the sky looked like at sunset, or will look like at 2am."
+    },
+    "intro3": {
+      "title": "Real pass predictions",
+      "body": "ISS pass times and planet visibility below are calculated for tonight, not a stock illustration."
+    },
+    "now": "Now",
+    "visiblePlanets": "Visible Planets",
+    "issPasses": "ISS Pass Predictions",
+    "moonPhase": "Moon Phase",
+    "jupiter": "Jupiter",
+    "saturn": "Saturn",
+    "mars": "Mars",
+    "tonight": "Tonight",
+    "tomorrow": "Tomorrow",
+    "waxingGibbous": "Waxing Gibbous",
+    "moonNote": "Best deep-sky viewing after moonset, around 02:30 local time.",
+    "readingNumbers": "Reading the Numbers",
+    "magnitudeTitle": "What \"magnitude\" actually means",
+    "mag1": "Every object above lists a magnitude — Jupiter at −2.1, the ISS at −3.4. The scale runs backwards: lower numbers are brighter, and each full step down is roughly 2.5 times brighter than the one above it. A magnitude −1 object isn't \"a bit brighter\" than magnitude 4 — it's in a different class of visibility entirely.",
+    "mag2": "For reference: the faintest stars visible to the naked eye from a genuinely dark site sit around magnitude 6. From a typical suburban backyard with streetlights nearby, that limit drops closer to magnitude 4 — which is why a \"clear night\" in the city still shows a fraction of what a rural sky reveals.",
+    "mag3": "It's also why the ISS pass above is easy to spot moving steadily across the sky with nothing but your eyes, while the deep-sky objects in the gallery below need a telescope and a dark location — even though both are described on the same numeric scale.",
+    "community": "Community",
+    "galleryTitle": "Deep-Sky Gallery",
+    "galleryHint": "Hover a card — or tap it on mobile — to flip it and see the real distance, designation, and what you'd actually need to see it yourself.",
+    "orion": {
+      "name": "Orion Nebula",
+      "designation": "M42 · 1,344 light-years",
+      "fact": "A stellar nursery visible to the naked eye as the fuzzy \"star\" in Orion's sword. Binoculars resolve it as a distinct glowing patch within an hour of full darkness."
+    },
+    "andromeda": {
+      "name": "Andromeda Galaxy",
+      "designation": "M31 · 2.5 million light-years",
+      "fact": "The most distant object visible to the naked eye. Look for a faint smudge above the Great Square of Pegasus on a moonless night, well away from city lights."
+    },
+    "saturnCard": {
+      "name": "Saturn",
+      "designation": "Rings span 282,000 km",
+      "fact": "Imaged by the Cassini orbiter before its 2017 atmospheric entry. Even a small backyard telescope resolves the rings as a distinct disk separate from the planet."
+    },
+    "milkyway": {
+      "name": "Milky Way Core",
+      "designation": "~26,000 light-years, toward Sagittarius",
+      "fact": "Best seen from a dark-sky site in summer, when the galactic core rises high enough to photograph with a basic camera on a tripod and a long exposure."
+    }
+  },
+  "eduPage": {
+    "intro1": {
+      "title": "Self-paced, not scheduled",
+      "body": "No live cohort dates — start a course whenever it fits a unit you're teaching or a topic you're curious about."
+    },
+    "intro2": {
+      "title": "Simulations, not just slides",
+      "body": "Students move the sliders themselves in the orbital transfer and thrust-to-weight tools below — the numbers actually respond."
+    },
+    "intro3": {
+      "title": "Free reference downloads",
+      "body": "The library section has a printable cheat sheet and glossary you can hand out without an account."
+    },
+    "coursesEyebrow": "Courses",
+    "coursesTitle": "Start Learning",
+    "allLevels": "All Levels",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "weeks6": "6 weeks",
+    "weeks4": "4 weeks",
+    "weeks2": "2 weeks",
+    "students1": "12,400 students",
+    "students2": "8,120 students",
+    "students3": "3,050 students",
+    "tryIt": "Try It Yourself",
+    "simulations": "Interactive Simulations",
+    "sim1": "Orbital Transfer Simulation (drag to adjust velocity)",
+    "sim2": "Thrust-to-Weight Ratio Simulator",
+    "library": "Library",
+    "resources": "Resources",
+    "res1": "Orbital Mechanics Cheat Sheet",
+    "res2": "Glossary of Spaceflight Terms",
+    "res3": "Rocket Launch Physics (Video)",
+    "res4": "Delta-V Budget Calculator"
+  },
+  "startupPage": {
+    "intro1": {
+      "title": "Funding stage, not just a logo",
+      "body": "Every directory card shows the last known round and headcount — the numbers an investor actually checks first."
+    },
+    "intro2": {
+      "title": "Get listed",
+      "body": "Run a NewSpace company? The directory is meant to be a reference point — reach out through Contact to be added."
+    },
+    "intro3": {
+      "title": "Jobs, updated separately",
+      "body": "The board below pulls from company career pages directly, so postings don't go stale the way a manual list would."
+    },
+    "allSectors": "All Sectors",
+    "satellites": "Satellites",
+    "inSpaceMfg": "In-Space Manufacturing",
+    "allStages": "All Stages",
+    "seed": "Seed",
+    "seriesA": "Series A",
+    "seriesB": "Series B",
+    "seriesBplus": "Series B+",
+    "allCountries": "All Countries",
+    "usa": "USA",
+    "germany": "Germany",
+    "japan": "Japan",
+    "co1": {
+      "name": "Orbital Fiber Co.",
+      "desc": "In-space manufacturing of fiber optics.",
+      "stats": "$85M · 120 emp."
+    },
+    "co2": {
+      "name": "DebrisWatch AI",
+      "desc": "AI-driven space situational awareness.",
+      "stats": "$6M · 18 emp."
+    },
+    "co3": {
+      "name": "Helion Launch Systems",
+      "desc": "Small-satellite dedicated launch vehicles.",
+      "stats": "$32M · 64 emp."
+    },
+    "capital": "Capital",
+    "fundingTracker": "Funding Tracker",
+    "careers": "Careers",
+    "jobBoard": "Job Board",
+    "job1": {
+      "title": "Propulsion Engineer",
+      "meta": "Remote · $145k–$190k"
+    },
+    "job2": {
+      "title": "Avionics Software Lead",
+      "meta": "Hawthorne, CA · $160k–$210k"
+    },
+    "job3": {
+      "title": "ML Engineer, Debris Tracking",
+      "meta": "Remote · $130k–$175k"
+    }
+  },
+  "dcPage": {
+    "intro1": {
+      "title": "Built to be checked, not trusted blindly",
+      "body": "The satellite registry table is sortable and searchable so you can verify a specific claim yourself, not just skim a chart."
+    },
+    "intro2": {
+      "title": "Export what you need",
+      "body": "Pull the registry as CSV for your own model or slide deck — no need to screenshot a table."
+    },
+    "intro3": {
+      "title": "API status, in the open",
+      "body": "If a data source is degraded, it's flagged below instead of silently showing stale numbers."
+    },
+    "launchesChart": "Global Launches per Year",
+    "fundingChart": "Funding by Sector",
+    "inSpaceMfgShort": "In-Space Mfg",
+    "groundSys": "Ground Sys",
+    "infrastructure": "Infrastructure",
+    "launchSites": "Launch Sites",
+    "systemHealth": "System Health",
+    "apiStatus": "API Status",
+    "online": "Online",
+    "degraded": "Degraded",
+    "liveData": "Live Data",
+    "satRegistry": "Satellite Registry",
+    "searchSats": "Search satellites…",
+    "exportCsv": "Export CSV",
+    "colName": "Name",
+    "colOperator": "Operator",
+    "colAltitude": "Altitude (km)",
+    "colInclination": "Inclination (°)",
+    "colLaunched": "Launched"
+  },
+  "aboutPage": {
+    "eyebrow": "Our Mission",
+    "title": "Built for everyone who looks up.",
+    "story": "ORBIT started in a university observatory dome that doubled as a physics classroom on Tuesdays. The projector was borrowed, the sky map was a PDF nobody had updated since 2019, and \"live\" launch coverage meant a Twitter feed pulled up on a laptop balanced on a filing cabinet. We built the site we wished had existed that semester — one screen that could run a lesson, cover a launch, and still make sense to someone just scrolling before bed.",
+    "promisesEyebrow": "What we actually optimize for",
+    "promisesTitle": "Three promises, one for each person who relies on this",
+    "p1": {
+      "title": "Fast enough to publish on",
+      "body": "If a journalist is filing a story an hour after a scrub, the launch status on ORBIT needs to already say so. We rebuild the transmission ticker and countdown data from source feeds, not from someone's manual update."
+    },
+    "p2": {
+      "title": "Survives a classroom projector",
+      "body": "Every EdTech simulation gets tested on a 10-year-old school laptop before it ships, because that's what's actually plugged into the projector. If it stutters there, it's not done."
+    },
+    "p3": {
+      "title": "Credible to someone with money on the line",
+      "body": "Data Center exists because \"trust us\" isn't a pitch. A sortable satellite registry and a dated funding chart are — so an investor can check the numbers themselves."
+    },
+    "crew": "The Crew",
+    "team": "Team",
+    "m1": {
+      "name": "Dr. Layla Hassan",
+      "bio": "Founder — ran public observation nights for six years before rebuilding the sky map she was tired of apologizing for."
+    },
+    "m2": {
+      "name": "Omar Farouk",
+      "bio": "Co-founder, Engineering — built the satellite-tracking backend after one too many \"is the ISS visible tonight\" spreadsheets."
+    },
+    "m3": {
+      "name": "Sara Ahmed",
+      "bio": "Head of Education — taught high school physics for eight years; still tests every simulation on students before it ships."
+    },
+    "m4": {
+      "name": "Kenji Nakamura",
+      "bio": "Data & Tracking Lead — built debris-tracking tools for a satellite operator; now keeps ORBIT's registry accurate."
+    },
+    "trustedData": "Trusted Data From",
+    "partners": "Partners & Sources"
+  },
+  "contactPage": {
+    "fullName": "Full Name",
+    "emailAddr": "Email Address",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send Message",
+    "launched": "Message Launched!",
+    "replyTime": "We'll get back to you within 1–2 business days.",
+    "directContact": "Direct Contact",
+    "general": "General",
+    "press": "Press",
+    "partnerships": "Partnerships"
+  },
+  "subPage": {
+    "explorer": "Explorer",
+    "voyager": "Voyager",
+    "commander": "Commander",
+    "free": "Free",
+    "mostPopular": "Most Popular",
+    "f1": "Daily news digest",
+    "f2": "Basic sky map",
+    "f3": "Mission timeline",
+    "f4": "Live dashboard",
+    "f5": "Data exports",
+    "f6": "Everything in Explorer",
+    "f7": "Full live dashboard",
+    "f8": "Real-time satellite tracker",
+    "f9": "Ad-free reading",
+    "f10": "API access",
+    "f11": "Everything in Voyager",
+    "f12": "Data Center exports (CSV/JSON)",
+    "f13": "Priority support",
+    "f14": "Early feature access",
+    "getStarted": "Get Started",
+    "startTrial": "Start 7-Day Trial",
+    "contactSales": "Contact Sales",
+    "details": "Details",
+    "comparePlans": "Compare Plans",
+    "feature": "Feature",
+    "satTracker": "Satellite tracker",
+    "faq": "FAQ",
+    "commonQuestions": "Common Questions",
+    "q1": "Can I cancel anytime?",
+    "a1": "Yes — cancel from your account settings at any time, no questions asked. You'll keep access until the end of your billing period.",
+    "q2": "Is there a student discount?",
+    "a2": "Yes, verified students get 40% off Voyager. Contact support with your .edu email to apply.",
+    "q3": "Do you offer team plans?",
+    "a3": "Commander includes up to 5 seats. For larger teams, reach out to sales for custom pricing.",
+    "notReady": "Not ready yet?",
+    "newsletterBody": "Join the free newsletter and we'll let you know when Voyager gets new features."
+  },
+  "dashPage": {
+    "missionControl": "MISSION CONTROL",
+    "dashboard": "DASHBOARD",
+    "allSystemsNominal": "ALL SYSTEMS NOMINAL",
+    "met": "MET",
+    "utc": "UTC",
+    "earthLive": "Earth — Live View",
+    "live": "Live",
+    "issPosition": "ISS Position",
+    "issMeta": "Altitude 408 km · Velocity 27,600 km/h",
+    "spaceWeather": "Space Weather — Kp Index",
+    "kpMeta": "Current: Kp 4 · Minor storm watch",
+    "activeMissions": "Active Missions",
+    "satsTracked": "Satellites Tracked",
+    "updatedEvery60": "Updated every 60 seconds",
+    "upcomingLaunches": "Upcoming Launches",
+    "t2d": "T-2d",
+    "t6d": "T-6d",
+    "t11d": "T-11d",
+    "dsn": "Deep Space Network — Signal Strength",
+    "goldstone": "Goldstone",
+    "madrid": "Madrid",
+    "canberra": "Canberra",
+    "recentTransmissions": "Recent Transmissions",
+    "autoRefresh": "Data refreshes automatically · Last sync just now"
+  },
+  "trackerPage": {
+    "filterObjects": "Filter Objects",
+    "spaceStations": "Space Stations",
+    "starlink": "Starlink Constellation",
+    "debris": "Debris",
+    "clickHint": "Click any satellite in the scene to inspect its orbit.",
+    "selectSat": "Select a satellite",
+    "tapHint": "Tap any object in orbit to view telemetry.",
+    "speed": "Speed"
+  },
+  "notFoundPage": {
+    "lostInSpace": "Lost in Space",
+    "description": "This transmission drifted outside our tracking range. The page you're looking for doesn't exist.",
+    "returnToBase": "Return to Base",
+    "autoReturn": "Auto-returning to home in",
+    "seconds": "s"
+  },
+  "comingSoonPage": {
+    "tMinus": "T-Minus Launch",
+    "orbitIs": "ORBIT is",
+    "launchingSoon": "Launching Soon",
+    "description": "We're fueling up the servers. Leave your email and we'll notify you the moment mission control opens the doors.",
+    "days": "Days",
+    "hours": "Hours",
+    "min": "Min",
+    "sec": "Sec",
+    "notifyMe": "Notify Me",
+    "onTheList": "You're on the list!",
+    "willEmail": "We'll email you the moment we launch."
+  }
+}

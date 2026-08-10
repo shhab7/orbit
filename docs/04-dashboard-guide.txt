@@ -1,0 +1,61 @@
+═══════════════════════════════════════════════════════════════
+  ORBIT SPACE SYSTEM PRO — Dashboard Guide
+═══════════════════════════════════════════════════════════════
+
+WIDGET SYSTEM
+─────────────
+Each widget on dashboard.html is a self-contained block:
+
+  <div class="widget">
+    <h4>Earth — Live View <span class="badge badge-active">Live</span></h4>
+    <canvas id="widget-earth-canvas" class="widget-earth-canvas"></canvas>
+  </div>
+
+Use the .widget-span-2 modifier class to make a widget span two
+grid columns on tablet/desktop (see css/components/dashboard.css).
+
+ADDING A NEW WIDGET
+────────────────────
+1. Add a new <div class="widget"> block inside .widget-grid in
+   dashboard.html
+2. If it needs custom styling, add rules to css/components/dashboard.css
+3. If it needs its own logic (a chart, a live-updating value, etc.),
+   add a new file under js/dashboard/ exporting an init function,
+   then import + call it from js/dashboard/dashboard.js
+
+CURRENT WIDGETS (already built)
+────────────────────────────────
+• Earth — Live View     → js/dashboard/mini-earth-widget.js (mini Three.js scene)
+• ISS Position          → coordinates simulated in dashboard.js (initISSCoords)
+• Space Weather Kp      → js/dashboard/kp-chart.js (Canvas 2D line chart)
+• Active Missions       → static status rows using .badge classes
+• Satellites Tracked    → animated counter, powered by js/interactions/live-clock.js
+• Upcoming Launches     → static rows, easy to wire to a real API
+• Deep Space Network    → CSS-only signal-strength bars
+• Recent Transmissions  → reuses the .ticker component from live-badge.css
+• Ambient particle trail → js/dashboard/particle-stream.js (footer decoration)
+
+CUSTOMIZING WIDGET APPEARANCE
+────────────────────────────────
+Edit: css/components/dashboard.css
+
+.widget {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--space-navy);
+}
+
+CONNECTING REAL DATA
+──────────────────────
+Everything ships wired to simulated/static data so the template
+works offline out of the box. To connect real APIs:
+
+1. NASA Open APIs:      https://api.nasa.gov
+2. SpaceX API (community): https://github.com/r-spacex/SpaceX-API
+3. ISS position:         http://open-notify.org
+4. NOAA space weather:    https://services.swpc.noaa.gov
+
+Recommended pattern: create js/dashboard/live-data.js that fetches
+from these APIs and updates the DOM elements the existing widgets
+already render into (e.g. [data-iss-coords], [data-counter]),
+rather than rewriting the widget markup itself.

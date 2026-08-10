@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════
+  ORBIT SPACE SYSTEM PRO — Known External Dependencies
+  (Audit result — accepted exceptions, not oversights)
+═══════════════════════════════════════════════════════════════
+
+As of this build, a full dependency audit found exactly two
+categories of external resource. Everything else (Three.js, all
+JavaScript, all icons) is 100% local — see the audit summary below.
+
+1. GOOGLE FONTS (intentionally kept)
+─────────────────────────────────────
+File: css/base/typography.css
+  @import url('https://fonts.googleapis.com/...')
+
+Fonts: Space Grotesk, Inter, JetBrains Mono, IBM Plex Sans Arabic
+Kept external by design, per project decision.
+
+To fully localize: download the .woff2 files from Google Fonts,
+place them in assets/fonts/, and replace the @import with @font-face
+declarations pointing at the local files.
+
+2. IMAGES — 31 files hotlinked from Wikimedia Commons (accepted, not yet localized)
+─────────────────────────────────────────────────────────────────────────────────
+Pages affected: index.html (11), missions.html (6), news.html (7),
+observatory.html (4), edtech.html (3)
+
+All images are real NASA/ESA/Hubble photography, public domain,
+served via Wikimedia's stable Special:FilePath links (e.g.
+commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_...jpg).
+These load correctly in any browser with an internet connection,
+but are NOT stored locally in this project — a fully offline build
+(see 05-offline-guide.txt) will show broken images for these 31
+spots specifically, everything else works offline.
+
+DECISION: left as-is for now (project owner's call, [date of this
+audit]). Revisit before a production/offline deployment.
+
+TO LOCALIZE LATER:
+1. Download each image from its Special:FilePath URL (listed in the
+   audit above / visible via View Source → search "wikimedia")
+2. Save into assets/images/ using a consistent naming scheme, e.g.
+   assets/images/earth-apollo17.jpg
+3. Update each <img src="..."> in the affected HTML files to point
+   to the local path instead of the Wikimedia URL
+4. Add the new local paths to sw/sw.js's urlsToCache array so they're
+   available offline too
+
+FULL AUDIT SUMMARY (everything else)
+───────────────────────────────────────
+✅ Three.js           → assets/js/three/three.module.js (local)
+✅ All JavaScript      → 25 local files, zero external imports
+✅ Icons               → native Unicode/emoji, no icon library
+✅ CSS                 → 100% local, 20 files
+✅ HTML                → 14 pages, all internal links verified
+⚠️ Fonts               → Google Fonts CDN (kept intentionally)
+⚠️ Images              → 31 hotlinked from Wikimedia (kept intentionally, see above)

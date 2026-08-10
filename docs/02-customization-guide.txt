@@ -1,0 +1,72 @@
+═══════════════════════════════════════════════════════════════
+  ORBIT SPACE SYSTEM PRO — Customization Guide
+═══════════════════════════════════════════════════════════════
+
+1. CHANGE COLORS
+────────────────
+Edit: css/base/variables.css
+
+:root {
+  --cosmic-gold: #YOUR_GOLD;        ← Main accent color
+  --neon-cyan: #YOUR_CYAN;          ← Secondary accent
+  --space-black: #YOUR_DARK;        ← Background
+}
+
+Every component references these custom properties, so changing
+them here re-themes the entire 14-page site. No need to touch
+individual component files.
+
+2. CHANGE LOGO
+──────────────
+Edit: every HTML file (search for "ORBIT.")
+
+Text logo (default):
+  <span class="logo">YOUR BRAND<span class="dot">.</span></span>
+
+Image logo:
+  <a class="navbar-brand">
+    <img src="assets/images/your-logo.svg" alt="Your Brand" style="height:28px">
+  </a>
+
+Tip: since every page repeats the navbar/footer markup, use your
+editor's "Find in Files" across *.html to change these in one pass.
+
+3. CHANGE FONTS
+───────────────
+Edit: css/base/typography.css
+
+@import url('https://fonts.googleapis.com/css2?family=Your+Font&display=swap');
+
+:root {
+  --font-heading: 'Your Font', sans-serif;
+}
+
+4. ADD A NEW PAGE
+──────────────────
+1. Copy an existing page close to what you need (e.g. news.html)
+2. Rename it to your-page.html
+3. Edit the <main> content — keep the <header class="navbar">,
+   <div class="mobile-menu">, and <footer class="footer"> blocks
+   as-is so navigation and language switching keep working
+4. Add a link to it in the .navbar-links and .mobile-menu blocks
+   on every other page
+
+5. ADD A NEW LANGUAGE
+──────────────────────
+See 06-rtl-guide.txt for full instructions.
+
+6. CUSTOMIZE THE THREE.JS EARTH
+─────────────────────────────────
+See 03-three-js-guide.txt.
+
+7. CHANGE FOOTER CONTENT
+──────────────────────────
+Edit the <footer class="footer"> block in each HTML file. Labels
+already carry data-i18n attributes (footer.explore, footer.platform,
+footer.company, footer.rights) — update the matching keys in
+js/i18n/*.json instead of hardcoding text if you want translations
+to stay in sync.
+
+8. ADD GOOGLE ANALYTICS (or any tracking script)
+───────────────────────────────────────────────────
+Paste your tracking snippet just before </head> in each HTML file.

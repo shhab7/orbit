@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT — Deep Space Command</title>
+<meta name="description" content="An immersive space news portal — missions, observatory, education, and the newspace industry, tracked in real time.">
+<link rel="canonical" href="https://orbit.space/">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORBIT">
+<meta property="og:title" content="ORBIT — Deep Space Command">
+<meta property="og:description" content="An immersive space news portal — missions, observatory, education, and the newspace industry, tracked in real time.">
+<meta property="og:url" content="https://orbit.space/">
+<meta property="og:image" content="https://orbit.space/assets/images/og-cover.jpg">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ORBIT — Deep Space Command">
+<meta name="twitter:description" content="An immersive space news portal tracked in real time.">
+<meta name="twitter:image" content="https://orbit.space/assets/images/og-cover.jpg">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ORBIT",
+  "url": "https://orbit.space/",
+  "description": "An immersive space news portal — missions, observatory, education, and the newspace industry, tracked in real time.",
+  "inLanguage": ["en", "ar"]
+}
+</script>
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/sections.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/hero.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/live-badge.css">
+<link rel="stylesheet" href="css/components/tabs.css">
+<link rel="stylesheet" href="css/components/news-card.css">
+<link rel="stylesheet" href="css/components/audience-selector.css">
+<link rel="stylesheet" href="css/components/footer.css">
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/js/three/three.module.js"
+  }
+}
+</script>
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<canvas id="three-canvas" aria-hidden="true"></canvas>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="logo">ORBIT<span class="dot">.</span></span>
+    </a>
+
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html" class="is-active">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+
+    <div class="navbar-actions">
+      <span class="font-data" data-utc-clock style="font-size:12px;color:var(--text-muted);display:none" class="hide-mobile"></span>
+      <button class="icon-btn" aria-label="Notifications">🔔</button>
+      <a href="subscribe.html" class="btn btn-ghost btn-sm" data-i18n="navbar.subscribe">Subscribe</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+  <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+  <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+  <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+  <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="scan-overlay" aria-hidden="true"></div>
+    <div class="container hero-content">
+      <span class="hero-tag glass">
+        <span class="live-dot" aria-hidden="true"></span> Live from Orbit
+      </span>
+      <h1><span data-i18n="hero.title1">Let's Explore the</span><br><em class="accent" data-i18n="hero.title2">Universe</em></h1>
+      <p data-typewriter data-i18n="hero.subtitle">From NASA's Artemis crewed lunar landings to SpaceX's ambitious Starship Mars timeline, the next decade will reshape human history among the stars.</p>
+
+      <div class="hero-stats font-data">
+        <span>ISS ALTITUDE: 408 KM</span>
+        <span>NEXT LAUNCH: T-04:23:17</span>
+      </div>
+
+      <div class="hero-buttons">
+        <a href="missions.html" class="btn btn-primary"><span data-i18n="hero.cta1">View Missions</span> <span class="dir-arrow">→</span></a>
+        <a href="about.html" class="btn btn-ghost" data-i18n="hero.cta2">Learn More</a>
+      </div>
+    </div>
+    <div class="scroll-indicator" aria-hidden="true">⌄</div>
+  </section>
+
+  <!-- ============ AUDIENCE SELECTOR ============ -->
+  <section class="section audience-section" style="padding-block:var(--space-16)">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:var(--space-8)">
+        <div>
+          <p class="eyebrow" data-i18n="audience.eyebrow">One Platform, Three Missions</p>
+          <h2 class="section-title" data-i18n="audience.title">Built to be reused, not just admired</h2>
+        </div>
+      </div>
+      <p class="text-secondary" style="max-width:640px;margin-bottom:var(--space-12);font-size:var(--fs-base)" data-i18n="audience.subtitle">ORBIT isn't one blog template wearing a space theme — it's the same live-data foundation shaped three different ways. Hover a path below to see it reflected in the scene above.</p>
+
+      <div class="audience-grid">
+        <a href="news.html" class="audience-card" data-audience="journalist" style="--audience-color:var(--neon-cyan)" tabindex="0">
+          <div class="audience-icon">🛰️</div>
+          <p class="for-label" data-i18n="audience.journalist.label">For Space Journalists &amp; Bloggers</p>
+          <h3 data-i18n="audience.journalist.title">Publish at the speed of a launch window</h3>
+          <p data-i18n="audience.journalist.body">Every news template ships with a live launch countdown, an auto-updating transmission ticker, and layouts built for breaking coverage — so a scrub doesn't mean rebuilding your homepage at 2am.</p>
+          <span class="audience-cta"><span data-i18n="audience.journalist.cta">See the News Desk</span> <span class="dir-arrow">→</span></span>
+        </a>
+
+        <a href="edtech.html" class="audience-card" data-audience="educator" style="--audience-color:var(--cosmic-gold)" tabindex="0">
+          <div class="audience-icon">🎓</div>
+          <p class="for-label" data-i18n="audience.educator.label">For Science &amp; Physics Teachers</p>
+          <h3 data-i18n="audience.educator.title">Turn orbital mechanics into something students can see</h3>
+          <p data-i18n="audience.educator.body">The Observatory's sky map and EdTech's orbital-transfer simulator are built to run on a classroom projector, not just explain in a textbook — students move the sliders themselves.</p>
+          <span class="audience-cta"><span data-i18n="audience.educator.cta">Open the Classroom Tools</span> <span class="dir-arrow">→</span></span>
+        </a>
+
+        <a href="data-center.html" class="audience-card" data-audience="agency" style="--audience-color:var(--neon-pink)" tabindex="0">
+          <div class="audience-icon">🚀</div>
+          <p class="for-label" data-i18n="audience.agency.label">For Private Space Companies</p>
+          <h3 data-i18n="audience.agency.title">Look like an agency, not a landing page</h3>
+          <p data-i18n="audience.agency.body">Data Center gives investors a sortable satellite registry and funding charts on day one. Dashboard gives your ops team a live mission-control view — without hiring a design team.</p>
+          <span class="audience-cta"><span data-i18n="audience.agency.cta">View Agency Tools</span> <span class="dir-arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE TICKER ============ -->
+  <div class="live-bar glass">
+    <span class="live-label"><span class="live-dot" aria-hidden="true"></span> Live From Orbit</span>
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>SPACEX</span>Starship ready for orbital demonstration test
+        <span>JWST</span>New exoplanet discovered in habitable zone
+        <span>NASA</span>Artemis III crew completes final training milestone
+        <span>ESA</span>JUICE spacecraft transmits first Jupiter imagery
+        <span>SPACEX</span>Starship ready for orbital demonstration test
+        <span>JWST</span>New exoplanet discovered in habitable zone
+      </div>
+    </div>
+    <a href="news.html" class="live-bar-cta">View All <span class="dir-arrow">→</span></a>
+  </div>
+
+  <!-- ============ FEATURED CONTENT ============ -->
+  <section class="section" id="content">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow" data-i18n="content.eyebrow">Mission Log</p>
+          <h2 class="section-title" data-i18n="content.title">Latest Transmissions</h2>
+        </div>
+        <div class="tabs" data-tabs data-tabs-target="#content">
+          <button class="tab-btn is-active" data-tab="news">🛰️ <span data-i18n="tabs.news">News</span></button>
+          <button class="tab-btn" data-tab="observatory">🔭 <span data-i18n="tabs.observatory">Observatory</span></button>
+          <button class="tab-btn" data-tab="edtech">🎓 <span data-i18n="tabs.edtech">EdTech</span></button>
+          <button class="tab-btn" data-tab="startup">🚀 <span data-i18n="tabs.startup">Startup</span></button>
+        </div>
+      </div>
+
+      <!-- NEWS -->
+      <div class="grid grid-featured" data-category="news">
+        <a href="news.html" class="card card-featured">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SpaceX_Falcon_9_launch.png?width=800" alt="Rocket launch" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="news1.cat">Launch</span><span data-i18n="news1.date">Jan 14, 2026</span></div>
+            <h3 data-i18n="news1.title">SpaceX Starship Ready for Orbital Test</h3>
+            <p class="line-clamp-2" data-i18n="news1.body">The most powerful rocket ever built prepares for its critical orbital demonstration mission.</p>
+            <span class="card-read"><span data-i18n="common.readMore">Read Transmission</span> <span class="dir-arrow">→</span></span>
+          </div>
+        </a>
+        <a href="news.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic.jpg?width=800" alt="Orion Nebula, imaged by the Hubble Space Telescope" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="news2.cat">Research</span><span data-i18n="news2.date">Jan 12, 2026</span></div>
+            <h3 data-i18n="news2.title">New Exoplanet Discovered in Habitable Zone</h3>
+            <p class="line-clamp-2" data-i18n="news2.body">JWST confirms atmospheric signatures suggesting water vapor on distant world.</p>
+            <span class="card-read"><span data-i18n="common.readMore">Read Transmission</span> <span class="dir-arrow">→</span></span>
+          </div>
+        </a>
+      </div>
+
+      <!-- OBSERVATORY -->
+      <div class="grid grid-3" data-category="observatory" style="display:none">
+        <a href="observatory.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=800" alt="Earth photographed from space" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="obs1.cat">Sky Watch</span><span data-i18n="obs1.date">Tonight</span></div>
+            <h3 data-i18n="obs1.title">Saturn's Rings Visible at Peak Tilt</h3>
+            <p class="line-clamp-2" data-i18n="obs1.body">The best viewing window of the decade opens this week for backyard telescopes.</p>
+          </div>
+        </a>
+        <a href="observatory.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Crab_Nebula.jpg?width=800" alt="Crab Nebula, imaged by the Hubble Space Telescope" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="obs2.cat">Meteor Shower</span><span data-i18n="obs2.date">Jan 18</span></div>
+            <h3 data-i18n="obs2.title">Quadrantids Peak This Weekend</h3>
+            <p class="line-clamp-2" data-i18n="obs2.body">Up to 80 meteors per hour expected under dark, moonless skies.</p>
+          </div>
+        </a>
+        <a href="observatory.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic.jpg?width=800" alt="Orion Nebula, imaged by the Hubble Space Telescope" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="obs3.cat">Deep Sky</span><span data-i18n="obs3.date">Jan 09</span></div>
+            <h3 data-i18n="obs3.title">Andromeda Galaxy Imaging Guide</h3>
+            <p class="line-clamp-2" data-i18n="obs3.body">A beginner-friendly walkthrough for capturing our nearest galactic neighbor.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- EDTECH -->
+      <div class="grid grid-3" data-category="edtech" style="display:none">
+        <a href="edtech.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=800" alt="Earth photographed from space" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="edu1.cat">Course</span><span data-i18n="edu1.date">6 Weeks</span></div>
+            <h3 data-i18n="edu1.title">Orbital Mechanics for Beginners</h3>
+            <p class="line-clamp-2" data-i18n="edu1.body">Understand gravity wells, transfer orbits, and delta-v with interactive simulations.</p>
+          </div>
+        </a>
+        <a href="edtech.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SpaceX_Falcon_9_launch.png?width=800" alt="Rocket launch" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="edu2.cat">Course</span><span data-i18n="edu2.date">4 Weeks</span></div>
+            <h3 data-i18n="edu2.title">Rocket Propulsion Fundamentals</h3>
+            <p class="line-clamp-2" data-i18n="edu2.body">From Tsiolkovsky's equation to modern methalox engines.</p>
+          </div>
+        </a>
+        <a href="edtech.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Crab_Nebula.jpg?width=800" alt="Crab Nebula, imaged by the Hubble Space Telescope" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="edu3.cat">Workshop</span><span data-i18n="edu3.date">2 Weeks</span></div>
+            <h3 data-i18n="edu3.title">Reading Astronomical Data</h3>
+            <p class="line-clamp-2" data-i18n="edu3.body">Learn to interpret spectra, light curves, and telescope survey data.</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- STARTUP -->
+      <div class="grid grid-3" data-category="startup" style="display:none">
+        <a href="startup.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=800" alt="Earth photographed from space" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="su1.cat">Series B</span><span data-i18n="su1.date">$85M</span></div>
+            <h3 data-i18n="su1.title">Orbital Manufacturing Startup Raises Series B</h3>
+            <p class="line-clamp-2" data-i18n="su1.body">In-space manufacturing of fiber optics moves toward commercial scale.</p>
+          </div>
+        </a>
+        <a href="startup.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/STS-116_spacewalk_1.jpg?width=800" alt="Astronaut conducting a spacewalk" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="su2.cat">Seed</span><span data-i18n="su2.date">$6M</span></div>
+            <h3 data-i18n="su2.title">Debris-Tracking AI Startup Emerges from Stealth</h3>
+            <p class="line-clamp-2" data-i18n="su2.body">A new player enters the fast-growing space situational awareness market.</p>
+          </div>
+        </a>
+        <a href="startup.html" class="card">
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SpaceX_Falcon_9_launch.png?width=800" alt="Rocket launch" loading="lazy"></div>
+          <div class="card-body">
+            <div class="card-meta"><span class="cat" data-i18n="su3.cat">Hiring</span><span data-i18n="su3.date">140 Roles</span></div>
+            <h3 data-i18n="su3.title">NewSpace Job Market Report — Q1 2026</h3>
+            <p class="line-clamp-2" data-i18n="su3.body">Propulsion and avionics engineers remain the most in-demand roles.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STATS ============ -->
+  <section class="section section-alt" data-reveal>
+    <div class="container">
+      <div class="grid grid-4">
+        <div class="stat-card">
+          <div class="stat-number"><span data-counter="1247">0</span></div>
+          <div class="stat-label" data-i18n="stats.satellites">Active Satellites</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span data-counter="847">0</span></div>
+          <div class="stat-label" data-i18n="stats.launches">SpaceX Launches</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span data-counter="14">0</span></div>
+          <div class="stat-label" data-i18n="stats.exoplanets">Exoplanets This Year</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number"><span data-counter="3">0</span></div>
+          <div class="stat-label" data-i18n="stats.humans">Humans in Space Now</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEWSLETTER ============ -->
+  <section class="section" data-reveal>
+    <div class="container">
+      <div class="newsletter">
+        <h2 data-i18n="newsletter.title">Stay in Orbit</h2>
+        <p data-i18n="newsletter.subtitle">Receive mission updates, launch alerts, and discoveries directly in your inbox — no noise, just signal.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault()">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" type="email" placeholder="your@email.com" data-i18n="newsletter.placeholder" data-i18n-attr="placeholder" required>
+          <button type="submit" class="btn btn-primary" data-i18n="newsletter.cta">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">ORBIT<span class="dot">.</span></span>
+        <p>An immersive space portal covering missions, observatory data, education, and the newspace industry — tracked in real time.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="X / Twitter">𝕏</a>
+          <a href="#" aria-label="YouTube">▶</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.explore">Explore</h5>
+        <a href="missions.html" data-i18n="navbar.missions">Missions</a>
+        <a href="observatory.html" data-i18n="navbar.observatory">Observatory</a>
+        <a href="edtech.html" data-i18n="navbar.edtech">EdTech</a>
+        <a href="startup.html" data-i18n="navbar.startup">Startup</a>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.platform">Platform</h5>
+        <a href="dashboard.html" data-i18n="footer.dashboard">Dashboard</a>
+        <a href="live-tracker.html">Live Tracker</a>
+        <a href="data-center.html" data-i18n="navbar.dataCenter">Data Center</a>
+        <a href="subscribe.html">Pricing</a>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="footer.company">Company</h5>
+        <a href="about.html" data-i18n="footer.about">About</a>
+        <a href="contact.html" data-i18n="footer.contact">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p>
+      <p>Made for space explorers.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

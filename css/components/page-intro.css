@@ -1,0 +1,33 @@
+/* ==========================================================================
+   ORBIT — Page Intro Strip
+   A short "how to read this page" explainer that sits between the page
+   header and the main content grid. Gives a first-time visitor context
+   before they hit a wall of cards.
+   ========================================================================== */
+
+.page-intro {
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+}
+
+.intro-points {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) { .intro-points { grid-template-columns: repeat(3, 1fr); } }
+
+.intro-point { display: flex; gap: var(--space-3); align-items: flex-start; }
+.intro-point .num {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-data);
+  font-size: var(--fs-xs);
+  color: var(--cosmic-gold);
+}
+.intro-point h5 { font-size: var(--fs-sm); margin-bottom: var(--space-1); }
+.intro-point p { font-size: var(--fs-xs); color: var(--text-muted); line-height: 1.5; }

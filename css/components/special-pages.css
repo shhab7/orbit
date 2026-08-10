@@ -1,0 +1,74 @@
+/* ==========================================================================
+   ORBIT — Special Pages (404 / Coming Soon)
+   ========================================================================== */
+
+.special-page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-8);
+  overflow: hidden;
+}
+
+#special-canvas { position: fixed; inset: 0; z-index: 0; }
+
+.special-content { position: relative; z-index: 1; max-width: 560px; }
+
+/* ---- Glitch text (404) ---- */
+.glitch {
+  font-family: var(--font-heading);
+  font-size: 7rem;
+  font-weight: 700;
+  color: var(--cosmic-gold);
+  position: relative;
+  line-height: 1;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 0);
+}
+.glitch::before { color: var(--neon-cyan); animation: glitch-1 2.4s infinite linear alternate-reverse; }
+.glitch::after { color: var(--neon-pink); animation: glitch-2 3.1s infinite linear alternate-reverse; }
+
+@keyframes glitch-1 {
+  0% { clip-path: inset(10% 0 70% 0); transform: translate(-2px); }
+  20% { clip-path: inset(60% 0 5% 0); transform: translate(2px); }
+  40% { clip-path: inset(20% 0 60% 0); transform: translate(-2px); }
+  60% { clip-path: inset(80% 0 2% 0); transform: translate(1px); }
+  80% { clip-path: inset(5% 0 85% 0); transform: translate(-1px); }
+  100% { clip-path: inset(40% 0 40% 0); transform: translate(2px); }
+}
+@keyframes glitch-2 {
+  0% { clip-path: inset(70% 0 10% 0); transform: translate(2px); }
+  25% { clip-path: inset(15% 0 75% 0); transform: translate(-2px); }
+  50% { clip-path: inset(50% 0 30% 0); transform: translate(2px); }
+  75% { clip-path: inset(5% 0 90% 0); transform: translate(-1px); }
+  100% { clip-path: inset(65% 0 15% 0); transform: translate(1px); }
+}
+
+.special-content h2 { font-size: var(--fs-xl); margin: var(--space-6) 0 var(--space-3); }
+.special-content p { color: var(--text-secondary); margin-bottom: var(--space-8); }
+
+.redirect-note { font-family: var(--font-data); font-size: var(--fs-xs); color: var(--text-muted); margin-top: var(--space-6); }
+
+/* ---- Flip clock (coming soon) ---- */
+.flip-clock { display: flex; gap: var(--space-4); justify-content: center; margin: var(--space-8) 0; }
+.flip-unit { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); }
+.flip-digit {
+  font-family: var(--font-data);
+  font-size: var(--fs-3xl);
+  font-weight: 700;
+  color: var(--cosmic-gold);
+  background: var(--space-navy);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+  min-width: 76px;
+}
+.flip-label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); }

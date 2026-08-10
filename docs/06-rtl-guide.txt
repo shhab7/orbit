@@ -1,0 +1,79 @@
+═══════════════════════════════════════════════════════════════
+  ORBIT SPACE SYSTEM PRO — RTL & Language Guide
+═══════════════════════════════════════════════════════════════
+
+WHAT'S ALREADY BUILT
+──────────────────────
+• 5 languages ship out of the box: English, Arabic (RTL), Chinese
+  Simplified, French, and German — see js/i18n/{en,ar,zh,fr,de}.json
+• js/i18n/engine.js loads the right JSON file, swaps every element
+  marked data-i18n, flips <html dir="rtl"> automatically for
+  Arabic, remembers the choice in localStorage, and builds the
+  language-switcher dropdown wherever it finds <div id="lang-switcher">
+• Every page already has the switcher mounted in the navbar and
+  the navbar/footer text already carries data-i18n keys
+
+ADDING A NEW LANGUAGE
+────────────────────────
+1. Create js/i18n/XX.json (XX = ISO 639-1 code: es, ja, ko, etc.)
+2. Copy the structure from js/i18n/en.json and translate every value
+3. In js/i18n/engine.js, add the code to:
+     this.supported = ['en', 'ar', 'zh', 'fr', 'de', 'XX'];
+     this.names = { ..., XX: 'Native Name' };
+     this.flags = { ..., XX: '🏳' };
+   and to the detectBrowserLang() allow-list
+4. That's it — the switcher dropdown rebuilds itself from
+   `this.supported`, so no HTML changes are needed
+
+MARKING NEW TEXT FOR TRANSLATION
+───────────────────────────────────
+  <h2 data-i18n="section.key">Fallback English Text</h2>
+
+For attributes instead of text content (placeholders, aria-labels):
+  <input data-i18n="newsletter.placeholder"
+         data-i18n-attr="placeholder"
+         placeholder="your@email.com">
+
+Add the matching "section": { "key": "..." } entry to every
+js/i18n/*.json file — the engine silently leaves the fallback
+English text in place if a key is missing in a given language, so
+nothing breaks if a translation is incomplete.
+
+RTL LANGUAGES (Arabic, Hebrew, Persian, Urdu)
+────────────────────────────────────────────────
+The engine sets this automatically when Arabic is selected:
+  <html dir="rtl" lang="ar">
+
+Most of the layout already uses CSS logical properties (margin-
+inline-start, padding-inline, etc.) so it mirrors automatically.
+Specific overrides live in css/components/i18n.css, e.g.:
+
+  [dir="rtl"] .navbar-links { margin-inline-start: auto; }
+  [dir="rtl"] .v-timeline::before { left: auto; right: 5px; }
+
+If you add new components with hardcoded left/right values, add
+a matching [dir="rtl"] override to that same file rather than
+sprinkling RTL logic across component stylesheets.
+
+TEST CHECKLIST WHEN ADDING A LANGUAGE
+─────────────────────────────────────────
+□ Switch to the language via the navbar dropdown on every page
+□ Confirm text alignment mirrors correctly for RTL languages
+□ Test the mobile hamburger menu
+□ Test forms (contact.html, subscribe.html) — inputs and labels
+□ Test the missions.html timeline (a known RTL-sensitive layout)
+□ Confirm the choice persists after a page reload (localStorage)
+
+ARABIC SPECIFIC
+─────────────────
+• Font: IBM Plex Sans Arabic (already loaded in typography.css)
+• This build uses Western numerals (1, 2, 3) even in Arabic mode
+  for consistency with the data displayed (altitudes, dates, etc.)
+
+CHINESE SPECIFIC
+──────────────────
+• No separate font is bundled — the fallback system font stack in
+  typography.css covers Simplified Chinese rendering. Add Noto
+  Sans SC via Google Fonts if you want a custom look.
+• This build ships Simplified Chinese (zh). For Traditional,
+  duplicate zh.json as zh-TW.json and translate accordingly.

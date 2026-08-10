@@ -1,0 +1,105 @@
+═══════════════════════════════════════════════════════════════
+  ORBIT SPACE SYSTEM PRO — Affiliate / Promotion Guide
+═══════════════════════════════════════════════════════════════
+
+This guide is for anyone reselling or promoting ORBIT Space
+System Pro as a template product. Adjust the numbers, platforms,
+and links to match your actual offer — the structure below is a
+starting point, not a fixed program.
+
+HOW TO PROMOTE ORBIT
+────────────────────
+1. Get your affiliate/referral link from wherever you're selling
+   through (your own store, Gumroad, JVZoo, WarriorPlus, etc.)
+2. Share it on: your blog, YouTube, X/Twitter, LinkedIn, email list
+
+SAMPLE COMMISSION STRUCTURE
+──────────────────────────────
+(Replace with your real pricing — this is just an example layout)
+• Base template:        50% commission
+• Pro/extra pack:        50% commission
+• Setup/install service: 40% commission
+• Agency license:        40% commission
+• Full bundle:           blended average, highest per-sale payout
+
+EMAIL SWIPE — THE INTRODUCTION
+──────────────────────────────────
+Subject: The Most Immersive Space Website Template I've Seen
+
+Hi [Name],
+
+I just found ORBIT — a space-themed website template that makes
+visitors feel like they're inside a real mission control center.
+
+Highlights:
+• Real 3D Earth with orbiting satellites (Three.js, no plugins)
+• 5 languages including Arabic (RTL) and Chinese
+• A live-style dashboard with real-time-feeling widgets
+• Works offline once loaded
+
+Good fit for:
+• Space-tech startups
+• Science bloggers and YouTubers
+• Planetariums / science museums
+• STEM educators
+
+Check it out: [YOUR LINK]
+
+Best,
+[Your Name]
+
+EMAIL SWIPE — THE FOLLOW-UP
+───────────────────────────────
+Subject: Still deciding on ORBIT? Here's what's inside
+
+[Name],
+
+ORBIT Space System Pro is a complete 14-page space portal:
+• Home, Dashboard, Live Tracker, News, Missions, Observatory,
+  EdTech, Startup Directory, Data Center, About, Contact,
+  Subscribe, 404, and a Launch Countdown page
+• Fully modular HTML/CSS/JS — no build tools required
+• Multi-language system with RTL support built in
+
+If you work in space, science communication, or education, this
+is a fast way to launch something that doesn't look templated.
+
+Take a look: [YOUR LINK]
+
+[Your Name]
+
+SOCIAL MEDIA POST IDEAS
+──────────────────────────
+X / Twitter:
+"Just previewed ORBIT — a space website template with a real 3D
+Earth, live satellites, and 5 languages built in. Looks like a
+custom mission-control build, not a template. #SpaceTech"
+
+LinkedIn:
+"The space industry deserves better websites. ORBIT Space System
+Pro delivers immersive 3D, a live-style dashboard, and full
+multi-language support out of the box — a strong starting point
+for space startups, museums, and STEM education sites."
+
+BONUS IDEAS TO INCREASE CONVERSIONS
+───────────────────────────────────────
+• "Buy through my link → get my [related resource] free"
+• "Buy through my link → 30-minute setup call included"
+• "Buy through my link → bonus icon/asset pack"
+
+TARGET AUDIENCES
+───────────────────
+• Space-tech startups (LinkedIn, X)
+• Science bloggers (r/space, r/astronomy)
+• STEM educators (Facebook groups, LinkedIn)
+• Planetariums / science museums (direct outreach)
+• Web developers looking for a space-themed starting point (Dev.to)
+
+TIPS FOR HIGHER CONVERSIONS
+───────────────────────────────
+1. Record a short screen-capture demo instead of only screenshots
+2. Show the dashboard and live-tracker pages — they demo best
+3. Write a short "how I customized this for X" case study
+4. Time posts around real space news (launches, discoveries) when
+   relevant and genuine — don't force a tie-in that isn't there
+5. Be upfront that it's a template — trust converts better than hype

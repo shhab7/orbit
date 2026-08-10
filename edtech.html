@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Space Academy — ORBIT EdTech</title>
+<meta name="description" content="Learn orbital mechanics, propulsion, and astronomy through interactive courses.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/sections.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/news-card.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/footer.css">
+<link rel="stylesheet" href="css/components/page-intro.css">
+<style>
+  .course-card { position: relative; }
+  .course-badge { position: absolute; top: var(--space-4); left: var(--space-4); z-index: 2; padding: var(--space-1) var(--space-3); border-radius: var(--radius-full); background: var(--cosmic-gold); color: var(--void-black); font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+  .course-meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--glass-border); font-size: var(--fs-sm); color: var(--text-muted); }
+  .sim-frame { aspect-ratio: 16/9; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: radial-gradient(circle at 30% 40%, rgba(0,187,249,0.15), var(--space-navy)); display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: var(--fs-sm); }
+</style>
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand"><span class="live-dot" aria-hidden="true"></span><span class="logo">ORBIT<span class="dot">.</span></span></a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html" class="is-active">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <a href="subscribe.html" class="btn btn-ghost btn-sm" data-i18n="navbar.subscribe">Subscribe</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a><a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a><a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a><a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a><a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow" data-i18n="edtech.eyebrow">🎓 Space Academy</p>
+      <h1 data-i18n="edtech.title">Learn the Science of Space</h1>
+      <p data-i18n="edtech.subtitle">Interactive courses on orbital mechanics, propulsion, and observation — built for curious minds at any level.</p>
+    </div>
+  </div>
+
+  <div class="page-intro">
+    <div class="container">
+      <div class="intro-points">
+        <div class="intro-point">
+          <span class="num">1</span>
+          <div><h5 data-i18n="eduPage.intro1.title">Self-paced, not scheduled</h5><p data-i18n="eduPage.intro1.body">No live cohort dates — start a course whenever it fits a unit you're teaching or a topic you're curious about.</p></div>
+        </div>
+        <div class="intro-point">
+          <span class="num">2</span>
+          <div><h5 data-i18n="eduPage.intro2.title">Simulations, not just slides</h5><p data-i18n="eduPage.intro2.body">Students move the sliders themselves in the orbital transfer and thrust-to-weight tools below — the numbers actually respond.</p></div>
+        </div>
+        <div class="intro-point">
+          <span class="num">3</span>
+          <div><h5 data-i18n="eduPage.intro3.title">Free reference downloads</h5><p data-i18n="eduPage.intro3.body">The library section has a printable cheat sheet and glossary you can hand out without an account.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div><p class="eyebrow" data-i18n="eduPage.coursesEyebrow">Courses</p><h2 class="section-title" data-i18n="eduPage.coursesTitle">Start Learning</h2></div>
+        <div class="tabs"><button class="tab-btn is-active" data-i18n="eduPage.allLevels">All Levels</button><button class="tab-btn" data-i18n="eduPage.beginner">Beginner</button><button class="tab-btn" data-i18n="eduPage.advanced">Advanced</button></div>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="card course-card">
+          <span class="course-badge" data-i18n="eduPage.beginner">Beginner</span>
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/The_Earth_seen_from_Apollo_17.jpg?width=800" alt="Earth photographed from space" loading="lazy"></div>
+          <div class="card-body">
+            <h3 data-i18n="edu1.title">Orbital Mechanics for Beginners</h3>
+            <p class="line-clamp-2" data-i18n="edu1.body">Understand gravity wells, transfer orbits, and delta-v with interactive simulations.</p>
+            <div class="course-meta-row"><span data-i18n="eduPage.weeks6">6 weeks</span><span data-i18n="eduPage.students1">12,400 students</span></div>
+          </div>
+        </div>
+        <div class="card course-card">
+          <span class="course-badge" data-i18n="eduPage.intermediate">Intermediate</span>
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/SpaceX_Falcon_9_launch.png?width=800" alt="Rocket launch" loading="lazy"></div>
+          <div class="card-body">
+            <h3 data-i18n="edu2.title">Rocket Propulsion Fundamentals</h3>
+            <p class="line-clamp-2" data-i18n="edu2.body">From Tsiolkovsky's equation to modern methalox engines.</p>
+            <div class="course-meta-row"><span data-i18n="eduPage.weeks4">4 weeks</span><span data-i18n="eduPage.students2">8,120 students</span></div>
+          </div>
+        </div>
+        <div class="card course-card">
+          <span class="course-badge" data-i18n="eduPage.advanced">Advanced</span>
+          <div class="card-media"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Orion_Nebula_-_Hubble_2006_mosaic.jpg?width=800" alt="Orion Nebula, imaged by the Hubble Space Telescope" loading="lazy"></div>
+          <div class="card-body">
+            <h3 data-i18n="edu3.title">Reading Astronomical Data</h3>
+            <p class="line-clamp-2" data-i18n="edu3.body">Learn to interpret spectra, light curves, and telescope survey data.</p>
+            <div class="course-meta-row"><span data-i18n="eduPage.weeks2">2 weeks</span><span data-i18n="eduPage.students3">3,050 students</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="eduPage.tryIt">Try It Yourself</p><h2 class="section-title" data-i18n="eduPage.simulations">Interactive Simulations</h2></div></div>
+      <div class="grid grid-2">
+        <div>
+          <div class="sim-frame">🪐 <span data-i18n="eduPage.sim1">Orbital Transfer Simulation (drag to adjust velocity)</span></div>
+        </div>
+        <div>
+          <div class="sim-frame">🚀 <span data-i18n="eduPage.sim2">Thrust-to-Weight Ratio Simulator</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="eduPage.library">Library</p><h2 class="section-title" data-i18n="eduPage.resources">Resources</h2></div></div>
+      <div class="grid grid-4" data-reveal>
+        <div class="card"><div class="card-body"><h3 style="font-size:var(--fs-base)">📄 <span data-i18n="eduPage.res1">Orbital Mechanics Cheat Sheet</span></h3></div></div>
+        <div class="card"><div class="card-body"><h3 style="font-size:var(--fs-base)">📘 <span data-i18n="eduPage.res2">Glossary of Spaceflight Terms</span></h3></div></div>
+        <div class="card"><div class="card-body"><h3 style="font-size:var(--fs-base)">🎥 <span data-i18n="eduPage.res3">Rocket Launch Physics (Video)</span></h3></div></div>
+        <div class="card"><div class="card-body"><h3 style="font-size:var(--fs-base)">🧮 <span data-i18n="eduPage.res4">Delta-V Budget Calculator</span></h3></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="logo">ORBIT<span class="dot">.</span></span><p data-i18n="footer.tagline">An immersive space portal covering missions, observatory data, education, and the newspace industry.</p></div>
+      <div class="footer-col"><h5 data-i18n="footer.explore">Explore</h5><a href="missions.html" data-i18n="navbar.missions">Missions</a><a href="observatory.html" data-i18n="navbar.observatory">Observatory</a><a href="edtech.html" data-i18n="navbar.edtech">EdTech</a><a href="startup.html" data-i18n="navbar.startup">Startup</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.platform">Platform</h5><a href="dashboard.html" data-i18n="footer.dashboard">Dashboard</a><a href="data-center.html" data-i18n="navbar.dataCenter">Data Center</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.company">Company</h5><a href="about.html" data-i18n="footer.about">About</a><a href="contact.html" data-i18n="footer.contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p></div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

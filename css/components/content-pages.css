@@ -1,0 +1,57 @@
+/* ==========================================================================
+   ORBIT — Content Pages (About / Contact / Subscribe)
+   ========================================================================== */
+
+/* ---- Team grid ---- */
+.team-card { text-align: center; padding: var(--space-6); border-radius: var(--radius-md); border: 1px solid var(--glass-border); transition: border-color var(--dur-base), box-shadow var(--dur-base); }
+.team-card:hover { border-color: var(--neon-cyan); box-shadow: 0 0 30px var(--glow-cyan); }
+.team-avatar { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto var(--space-4); background: linear-gradient(135deg, var(--nebula-blue), var(--space-purple)); display: flex; align-items: center; justify-content: center; font-size: 24px; font-family: var(--font-heading); font-weight: 600; letter-spacing: 0.02em; color: var(--cosmic-gold); }
+.team-card h4 { font-size: var(--fs-base); margin-bottom: var(--space-1); }
+.team-card p { font-size: var(--fs-xs); color: var(--text-muted); }
+
+/* ---- Partner logos ---- */
+.partners-row { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-12); align-items: center; }
+.partner-logo { font-family: var(--font-heading); font-weight: 700; font-size: var(--fs-lg); color: var(--text-muted); filter: grayscale(1); opacity: 0.6; transition: filter var(--dur-base), opacity var(--dur-base); }
+.partner-logo:hover { filter: grayscale(0); opacity: 1; color: var(--cosmic-gold); }
+
+/* ---- Forms with floating labels ---- */
+.form-field { position: relative; margin-bottom: var(--space-6); }
+.form-field input, .form-field textarea {
+  width: 100%; padding: var(--space-4); border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border); background: var(--void-black);
+  color: var(--text-primary); font-family: var(--font-body); font-size: var(--fs-base);
+}
+.form-field textarea { min-height: 140px; resize: vertical; }
+.form-field label { position: absolute; left: var(--space-4); top: var(--space-4); color: var(--text-muted); pointer-events: none; transition: all var(--dur-fast) var(--ease-out); background: var(--void-black); padding-inline: 4px; }
+.form-field input:focus, .form-field textarea:focus { outline: none; border-color: var(--cosmic-gold); }
+.form-field input:focus + label,
+.form-field input:not(:placeholder-shown) + label,
+.form-field textarea:focus + label,
+.form-field textarea:not(:placeholder-shown) + label {
+  top: -9px; font-size: var(--fs-xs); color: var(--cosmic-gold);
+}
+.form-success { display: none; text-align: center; padding: var(--space-12); }
+.form-success.is-visible { display: block; }
+.form-success .rocket { font-size: 48px; display: inline-block; animation: float 2s var(--ease-in-out) infinite; }
+
+/* ---- Pricing cards ---- */
+.pricing-card { padding: var(--space-8); border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: var(--space-navy); position: relative; }
+.pricing-card.is-featured { border-color: var(--cosmic-gold); box-shadow: 0 0 50px var(--glow-gold); transform: scale(1.03); }
+.pricing-card .badge-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); }
+.pricing-name { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.1em; color: var(--cosmic-gold); margin-bottom: var(--space-3); }
+.pricing-price { font-family: var(--font-heading); font-size: var(--fs-3xl); margin-bottom: var(--space-6); }
+.pricing-price span { font-size: var(--fs-sm); color: var(--text-muted); font-family: var(--font-body); }
+.pricing-features { list-style: none; margin-bottom: var(--space-8); }
+.pricing-features li { padding-block: var(--space-2); font-size: var(--fs-sm); color: var(--text-secondary); display: flex; gap: var(--space-2); }
+
+/* ---- FAQ accordion ---- */
+.accordion-item { border-bottom: 1px solid var(--glass-border); }
+.accordion-trigger { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: var(--space-5) 0; text-align: left; font-size: var(--fs-base); font-weight: 500; }
+.accordion-trigger .plus { transition: transform var(--dur-base) var(--ease-out); color: var(--cosmic-gold); }
+.accordion-item.is-open .accordion-trigger .plus { transform: rotate(45deg); }
+.accordion-panel { max-height: 0; overflow: hidden; transition: max-height var(--dur-base) var(--ease-out); }
+.accordion-panel p { padding-bottom: var(--space-5); color: var(--text-secondary); font-size: var(--fs-sm); }
+
+/* ---- Contact map (styled, no external tiles needed) ---- */
+.stylized-map { height: 280px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: radial-gradient(ellipse at 40% 50%, var(--nebula-blue), var(--void-black)); position: relative; display: flex; align-items: center; justify-content: center; }
+.stylized-map .pin { font-size: 28px; }

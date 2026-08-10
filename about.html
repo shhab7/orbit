@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About ORBIT — Our Mission</title>
+<meta name="description" content="Why we built ORBIT — a home for everyone who looks up.">
+
+<link rel="stylesheet" href="css/base/reset.css">
+<link rel="stylesheet" href="css/base/variables.css">
+<link rel="stylesheet" href="css/base/typography.css">
+<link rel="stylesheet" href="css/base/animations.css">
+<link rel="stylesheet" href="css/base/utilities.css">
+<link rel="stylesheet" href="css/layouts/grid.css">
+<link rel="stylesheet" href="css/layouts/sections.css">
+<link rel="stylesheet" href="css/layouts/responsive.css">
+<link rel="stylesheet" href="css/components/navbar.css">
+<link rel="stylesheet" href="css/components/buttons.css">
+<link rel="stylesheet" href="css/components/page-elements.css">
+<link rel="stylesheet" href="css/components/content-pages.css">
+<link rel="stylesheet" href="css/components/footer.css">
+<link rel="stylesheet" href="css/components/i18n.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-brand"><span class="live-dot" aria-hidden="true"></span><span class="logo">ORBIT<span class="dot">.</span></span></a>
+    <nav class="navbar-links" aria-label="Primary">
+      <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a>
+      <a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a>
+      <a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+      <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a>
+      <a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a>
+      <a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+    </nav>
+    <div class="navbar-actions">
+      <a href="subscribe.html" class="btn btn-ghost btn-sm" data-i18n="navbar.subscribe">Subscribe</a>
+      <div id="lang-switcher"></div>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <a href="index.html">🌍 <span data-i18n="navbar.home">Earth</span></a><a href="missions.html">🚀 <span data-i18n="navbar.missions">Missions</span></a><a href="observatory.html">🔭 <span data-i18n="navbar.observatory">Observatory</span></a>
+  <a href="edtech.html">🎓 <span data-i18n="navbar.edtech">EdTech</span></a><a href="startup.html">💼 <span data-i18n="navbar.startup">Startup</span></a><a href="data-center.html">📊 <span data-i18n="navbar.dataCenter">Data Center</span></a>
+</div>
+
+<main>
+  <div class="page-header" style="text-align:center;padding-bottom:var(--space-16)">
+    <div class="container">
+      <p class="eyebrow" data-i18n="aboutPage.eyebrow">Our Mission</p>
+      <h1 style="font-size:var(--fs-4xl);max-width:760px;margin-inline:auto" data-i18n="aboutPage.title">Built for everyone who looks up.</h1>
+      <p style="max-width:640px;margin-inline:auto;margin-top:var(--space-6)" data-i18n="aboutPage.story">ORBIT started in a university observatory dome that doubled as a physics classroom on Tuesdays. The projector was borrowed, the sky map was a PDF nobody had updated since 2019, and "live" launch coverage meant a Twitter feed pulled up on a laptop balanced on a filing cabinet. We built the site we wished had existed that semester — one screen that could run a lesson, cover a launch, and still make sense to someone just scrolling before bed.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="aboutPage.promisesEyebrow">What we actually optimize for</p><h2 class="section-title" data-i18n="aboutPage.promisesTitle">Three promises, one for each person who relies on this</h2></div></div>
+      <div class="grid grid-3">
+        <div class="team-card" style="text-align:left">
+          <div class="team-avatar" style="border-radius:var(--radius-sm);background:rgba(0,245,212,0.1);color:var(--neon-cyan);margin:0 0 var(--space-4) 0">🛰️</div>
+          <h4 style="font-family:var(--font-heading);font-size:var(--fs-lg);margin-top:var(--space-4)" data-i18n="aboutPage.p1.title">Fast enough to publish on</h4>
+          <p style="margin-top:var(--space-2)" data-i18n="aboutPage.p1.body">If a journalist is filing a story an hour after a scrub, the launch status on ORBIT needs to already say so. We rebuild the transmission ticker and countdown data from source feeds, not from someone's manual update.</p>
+        </div>
+        <div class="team-card" style="text-align:left">
+          <div class="team-avatar" style="border-radius:var(--radius-sm);background:rgba(212,175,55,0.1);color:var(--cosmic-gold);margin:0 0 var(--space-4) 0">🔭</div>
+          <h4 style="font-family:var(--font-heading);font-size:var(--fs-lg);margin-top:var(--space-4)" data-i18n="aboutPage.p2.title">Survives a classroom projector</h4>
+          <p style="margin-top:var(--space-2)" data-i18n="aboutPage.p2.body">Every EdTech simulation gets tested on a 10-year-old school laptop before it ships, because that's what's actually plugged into the projector. If it stutters there, it's not done.</p>
+        </div>
+        <div class="team-card" style="text-align:left">
+          <div class="team-avatar" style="border-radius:var(--radius-sm);background:rgba(241,91,181,0.1);color:var(--neon-pink);margin:0 0 var(--space-4) 0">🚀</div>
+          <h4 style="font-family:var(--font-heading);font-size:var(--fs-lg);margin-top:var(--space-4)" data-i18n="aboutPage.p3.title">Credible to someone with money on the line</h4>
+          <p style="margin-top:var(--space-2)" data-i18n="aboutPage.p3.body">Data Center exists because "trust us" isn't a pitch. A sortable satellite registry and a dated funding chart are — so an investor can check the numbers themselves.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="aboutPage.crew">The Crew</p><h2 class="section-title" data-i18n="aboutPage.team">Team</h2></div></div>
+      <div class="grid grid-4" data-reveal>
+        <div class="team-card"><div class="team-avatar">LH</div><h4 data-i18n="aboutPage.m1.name">Dr. Layla Hassan</h4><p data-i18n="aboutPage.m1.bio">Founder — ran public observation nights for six years before rebuilding the sky map she was tired of apologizing for.</p></div>
+        <div class="team-card"><div class="team-avatar">OF</div><h4 data-i18n="aboutPage.m2.name">Omar Farouk</h4><p data-i18n="aboutPage.m2.bio">Co-founder, Engineering — built the satellite-tracking backend after one too many "is the ISS visible tonight" spreadsheets.</p></div>
+        <div class="team-card"><div class="team-avatar">SA</div><h4 data-i18n="aboutPage.m3.name">Sara Ahmed</h4><p data-i18n="aboutPage.m3.bio">Head of Education — taught high school physics for eight years; still tests every simulation on students before it ships.</p></div>
+        <div class="team-card"><div class="team-avatar">KN</div><h4 data-i18n="aboutPage.m4.name">Kenji Nakamura</h4><p data-i18n="aboutPage.m4.bio">Data &amp; Tracking Lead — built debris-tracking tools for a satellite operator; now keeps ORBIT's registry accurate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header"><div><p class="eyebrow" data-i18n="aboutPage.trustedData">Trusted Data From</p><h2 class="section-title" data-i18n="aboutPage.partners">Partners &amp; Sources</h2></div></div>
+      <div class="partners-row" data-reveal>
+        <span class="partner-logo">NASA</span>
+        <span class="partner-logo">ESA</span>
+        <span class="partner-logo">N2YO</span>
+        <span class="partner-logo">NOAA</span>
+        <span class="partner-logo">Space-Track</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><span class="logo">ORBIT<span class="dot">.</span></span><p data-i18n="footer.tagline">An immersive space portal covering missions, observatory data, education, and the newspace industry.</p></div>
+      <div class="footer-col"><h5 data-i18n="footer.explore">Explore</h5><a href="missions.html" data-i18n="navbar.missions">Missions</a><a href="observatory.html" data-i18n="navbar.observatory">Observatory</a><a href="edtech.html" data-i18n="navbar.edtech">EdTech</a><a href="startup.html" data-i18n="navbar.startup">Startup</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.platform">Platform</h5><a href="dashboard.html" data-i18n="footer.dashboard">Dashboard</a><a href="data-center.html" data-i18n="navbar.dataCenter">Data Center</a></div>
+      <div class="footer-col"><h5 data-i18n="footer.company">Company</h5><a href="about.html" data-i18n="footer.about">About</a><a href="contact.html" data-i18n="footer.contact">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 ORBIT. <span data-i18n="footer.rights">All rights reserved.</span></p></div>
+  </div>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

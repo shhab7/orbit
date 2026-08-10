@@ -1,0 +1,70 @@
+═══════════════════════════════════════════════════════════════
+  ORBIT SPACE SYSTEM PRO — Three.js Guide
+═══════════════════════════════════════════════════════════════
+
+EARTH CUSTOMIZATION
+───────────────────
+File: js/three/objects/earth.js
+
+Rotation Speed:
+  earth.rotation.y += delta * 0.03;   ← change 0.03
+  // 0.01 = slow drift
+  // 0.1  = fast spin
+  // 0    = static
+
+Earth Size:
+  new THREE.SphereGeometry(5, 64, 64);
+  ← first number (5) is the radius; the two 64s are the polygon
+    resolution (lower them, e.g. 32, for a cheaper mobile version)
+
+This build renders continents procedurally with a GLSL noise
+shader instead of loading day/night texture images, so the demo
+has zero binary asset dependencies. If you'd rather use real NASA
+Blue Marble textures:
+  1. Add your images to assets/images/earth/
+  2. In earth.js, replace the ShaderMaterial with:
+       const tex = new THREE.TextureLoader().load('assets/images/earth/day-map.jpg');
+       const earthMaterial = new THREE.MeshStandardMaterial({ map: tex });
+  3. Remove the custom vertex/fragment shader strings — they're
+     no longer needed once you're using a texture map.
+
+Atmosphere Color:
+  uGlowColor: { value: new THREE.Color('#00bbf9') }  ← change hex
+
+SATELLITES
+──────────
+File: js/three/objects/satellites.js
+
+Add a new satellite by adding an entry to the `configs` array:
+  { radius: 8.2, speed: -0.12, inclination: 0.9, color: 0xd4af37, name: 'MY-SAT' }
+
+  radius       ← orbital distance from Earth's center
+  speed        ← orbital speed (negative = opposite direction)
+  inclination  ← orbit tilt in radians
+
+STARFIELD
+─────────
+File: js/three/objects/starfield.js
+
+Star Count:
+  createStarfield(15000)  ← passed in from js/three/main-three.js
+  Lower to 5000 on mobile, raise to 30000 on high-end desktops.
+
+Star Color:
+  color.setHSL(0.58 + Math.random() * 0.08, ...)
+  // First value is hue: 0.0 = red, 0.33 = green, 0.6 = blue
+
+MOBILE PERFORMANCE (already implemented)
+─────────────────────────────────────────
+js/three/main-three.js auto-detects window.innerWidth < 768 and:
+  • Reduces starfield count to 5000
+  • Skips rendering the satellites group entirely
+  • Pauses the render loop via the Page Visibility API when the
+    browser tab isn't active
+
+Further tips:
+• renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  is already set — never remove the cap, retina screens can
+  otherwise render at 3x-4x resolution for no visible benefit
+• Reduce SphereGeometry segments (64 → 32) for a cheaper Earth
+• Consider disabling the orbital ring meshes on very old GPUs
